@@ -1,0 +1,78 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../media/logo-shield.png"><meta name="theme-color" content="#0f6b3f"><meta name="robots" content="noindex,follow"><meta name="description" content="Trishna Power Solution — Refer & Earn পার্টনার পোর্টাল">
+<title>রেফারার পার্টনার পোর্টাল · Trishna Power Solution</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:'Noto Sans Bengali',system-ui,sans-serif;background:var(--k-bg,#f3f7f4);color:var(--k-ink,#10243a);line-height:1.5}
+a{color:inherit}.k-top{display:flex;align-items:center;gap:10px;padding:10px 14px;position:sticky;top:0;z-index:800;background:var(--k-card,#fff);box-shadow:0 2px 12px #0b2a1a14}.k-top img{width:38px;height:38px;border-radius:10px;object-fit:cover}.k-top b{display:block;font-size:15px;line-height:1.2}.k-top small{color:var(--k-mut,#5b6b7c);font-size:11.5px}.k-top .sp{flex:1}
+.k-top button{border:0;background:var(--k-soft,#eaf7ef);color:var(--k-g,#0f6b3f);border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer}
+.k-auth{max-width:460px;margin:0 auto;padding:16px}.k-auth video{width:100%;border-radius:18px;max-height:170px;object-fit:cover;margin-bottom:12px;background:#000}
+.k-err{background:#ffe3dc;color:#a52714;padding:10px;border-radius:10px;margin-top:10px}.k-ok{background:#d9f5e4;color:#0f6b3f;padding:10px;border-radius:10px;margin-top:10px}
+.k-perk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.k-perk div{background:var(--k-soft,#eaf7ef);border-radius:14px;padding:10px;font-size:13px}.k-perk b{display:block}
+noscript{display:block;padding:20px}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f6b3f"><meta name="apple-mobile-web-app-capable" content="yes"><script>window.__bip=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;});if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script></head><body>
+<div id="app"><div class="k-wrap"><div class="k-sk" style="height:140px"></div><div class="k-sk"></div></div></div>
+<noscript>এই পোর্টাল চালাতে JavaScript চালু করুন।</noscript>
+<script>
+var CFG={url:'https://zqvxwossbgocmkxllnyq.supabase.co',key:'sb_publishable_ixwubKhJbalcW3N9lVuySw_ExhqxBl6',site:'https://trishnapowersolution.blogspot.com/',wa:'919862768900',base:'https://deltatanmoy.github.io/trishna-assets/'};
+var Q=new URLSearchParams(location.search),sb,K,P={R:null,rows:[],prog:{},loaded:false},tab=null;
+function js(u){return new Promise(function(ok,no){if(document.querySelector('script[data-m="'+u+'"]'))return ok();var s=document.createElement('script');s.src=u;s.dataset.m=u;s.onload=ok;s.onerror=function(){no(new Error('লোড হয়নি'));};document.head.appendChild(s);});}
+var CUST='../customer/';
+function boot(){
+  Promise.all([js('../shared/tps-kit.js'),js('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js')]).then(function(){
+    K=window.TPS;try{var th=K.store.get('theme',null);if(th)document.documentElement.dataset.theme=th;}catch(e){}
+    sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{storageKey:'tps-cust-auth-v2',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+    if(Q.get('award')){verify(Q.get('award'));return;}
+    sb.auth.getSession().then(function(r){r.data.session?home():auth(Q.get('ref')||Q.get('join')?'up':'in');});
+  }).catch(function(){document.getElementById('app').innerHTML='<div style="padding:24px;text-align:center">ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। <br><br><button onclick="location.reload()" style="padding:12px 20px;border:0;border-radius:12px;background:#0f6b3f;color:#fff;font:inherit;font-weight:800">আবার চেষ্টা</button></div>';});
+}
+/* ---------- public certificate verification (?award=CODE) ---------- */
+function verify(code){var app=document.getElementById('app');app.innerHTML=head()+'<div class="k-auth"><div class="k-card" id="vr">'+K.skeleton(2)+'</div></div>';
+  sb.rpc('verify_partner_award',{p_code:code}).then(function(r){var d=r.data,el=document.getElementById('vr');
+    if(r.error||!d||!d.ok){el.innerHTML='<h3>❌ যাচাই করা যায়নি</h3><p class="k-note">এই কোডে কোনো সক্রিয় Trishna পার্টনার পাওয়া যায়নি। সার্টিফিকেটটি আসল কি না নিশ্চিত হতে আমাদের সাথে যোগাযোগ করুন: <a href="tel:+919862768900">+91 98627 68900</a></p>';return;}
+    el.innerHTML='<div style="text-align:center"><div style="font-size:56px">'+K.esc(d.icon||'🏅')+'</div><h2 style="margin:4px 0">✅ আসল পার্টনার</h2><p style="font-size:18px"><b>'+K.esc(d.name)+'</b></p><div class="k-chips" style="justify-content:center"><span class="k-pill">'+K.esc(d.level)+'</span><span class="k-pill">'+(+d.installs||0)+'টি সফল ইনস্টলেশন</span><span class="k-pill">'+K.esc(d.since)+' থেকে পার্টনার</span></div><p class="k-note" style="margin-top:12px">Trishna Power Solution, বেলোনিয়া · GST 16AVFPM9748K2ZV</p><a class="k-btn full" href="?">🎁 আপনিও পার্টনার হোন</a></div>';});}
+/* ---------- auth ---------- */
+function head(){return '<div class="k-top"><img src="../media/logo-shield.jpg" alt="" onerror="this.src=\'../media/logo-shield.png\'"><div><b>TRISHNA POWER SOLUTION</b><small>🎁 রেফারার পার্টনার পোর্টাল</small></div></div>';}
+function auth(mode,msg){var up=mode==='up',E=K.esc;
+  document.getElementById('app').innerHTML=head()+'<div class="k-auth"><div class="k-hero"><h2>'+(up?'🎁 পার্টনার হয়ে আয় করুন':'🎁 স্বাগতম, পার্টনার')+'</h2><p>পরিচিতদের সোলারের পথ দেখান — প্রতিটি সফল ইনস্টলেশনে নির্ধারিত রিওয়ার্ড পান, UPI-তে।</p></div>'
+   +'<div class="k-seg" id="am" style="margin-bottom:12px"><button data-m="in" class="'+(up?'':'on')+'">লগইন</button><button data-m="up" class="'+(up?'on':'')+'">নতুন নিবন্ধন (বিনামূল্যে)</button></div>'
+   +'<form id="f" class="k-card">'+(up?'<label class="k-lb">ইমেইল *</label><input class="k-in" id="em" type="email" required autocomplete="email">':'<label class="k-lb">ইমেইল বা ইউজারনেম *</label><input class="k-in" id="em" required autocomplete="username" autocapitalize="none" spellcheck="false">')
+   +'<label class="k-lb">পাসওয়ার্ড * (৮+ অক্ষর)</label><input class="k-in" id="pw" type="password" minlength="8" required autocomplete="'+(up?'new-password':'current-password')+'">'
+   +(up?'<label class="k-lb">পূর্ণ নাম *</label><input class="k-in" id="nm" required maxlength="80"><div class="k-row keep"><div><label class="k-lb">মোবাইল *</label><input class="k-in" id="ph" inputmode="tel" required maxlength="20"></div><div><label class="k-lb">UPI ID</label><input class="k-in" id="up" maxlength="80" placeholder="name@upi"></div></div>'
+     +'<label style="display:flex;gap:8px;margin-top:12px;font-size:13px"><input type="checkbox" id="cs" required style="width:22px;height:22px;flex:none"><span>আমি সম্মত যে Trishna Power Solution আমার নাম, ফোন ও UPI Refer &amp; Earn-এর জন্য সংরক্ষণ করবে; যাদের রেফার করব তাদের অনুমতি নিয়েই তথ্য দেব।</span></label>':'')
+   +(msg?'<div class="'+(msg[0]==='!'?'k-err':'k-ok')+'">'+E(msg.slice(1))+'</div>':'')+'<button class="k-btn full" style="margin-top:14px" type="submit">'+(up?'নিবন্ধন করুন':'লগইন')+'</button></form>'
+   +'<div class="k-perk"><div><b>💰 রিওয়ার্ড</b>প্রতি সফল ইনস্টলে</div><div><b>📊 লাইভ ট্র্যাকিং</b>প্রতিটি ধাপ দেখুন</div><div><b>🎨 শেয়ার-কিট</b>পোস্টার ও মেসেজ রেডি</div><div><b>🏆 র‍্যাঙ্ক ও ব্যাজ</b>পারফরম্যান্স স্বীকৃতি</div></div>'
+   +'<p class="k-note" style="text-align:center">গ্রাহক হতে চান? <a href="'+CUST+'">গ্রাহক পোর্টাল</a> · কর্মী? <a href="../staff/">কর্মী পোর্টাল</a> · <a href="'+CFG.site+'">ওয়েবসাইট</a></p></div>';
+  K.seg(document.getElementById('am'),[['in','লগইন'],['up','নতুন নিবন্ধন (বিনামূল্যে)']],up?'up':'in',function(m){auth(m);});
+  document.getElementById('f').onsubmit=function(e){e.preventDefault();var em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value,btn=e.target.querySelector('[type=submit]');btn.disabled=true;
+    if(!up){var ids=em.indexOf('@')>=0?[em]:['trishnapowersolution+r-'+em.toLowerCase()+'@gmail.com','trishnapowersolution+c-'+em.toLowerCase()+'@gmail.com'];(function t(k){sb.auth.signInWithPassword({email:ids[k],password:pw}).then(function(r){if(r.error&&k<ids.length-1)return t(k+1);r.error?auth('in','!ইমেইল/ইউজারনেম বা পাসওয়ার্ড ভুল।'):home();});})(0);return;}
+    sb.auth.signUp({email:em,password:pw}).then(function(r){if(r.error){auth('up','!'+r.error.message);return;}
+      var fin=function(){return sb.rpc('referrer_join',{p_name:document.getElementById('nm').value,p_phone:document.getElementById('ph').value,p_upi:document.getElementById('up').value,p_consent:document.getElementById('cs').checked}).then(function(x){if(x.error){document.getElementById('app').innerHTML=head()+'<div class="k-auth"><div class="k-card"><div class="k-err">'+E(x.error.message)+'</div><button class="k-btn alt full" style="margin-top:10px" onclick="out()">ফিরে যান</button></div></div>';return;}K.store.set('welcome',1);home();});};
+      if(!r.data.session)return sb.auth.signInWithPassword({email:em,password:pw}).then(function(x){if(x.error){auth('in','!ইমেইল নিশ্চিত করে লগইন করুন।');return;}return fin();});return fin();});};
+}
+function out(){sb.auth.signOut().then(function(){P={R:null,rows:[],prog:{},loaded:false};auth('in');});}
+/* ---------- data ---------- */
+function load(force){if(P.loaded&&!force)return Promise.resolve(P);
+  return Promise.all([sb.from('referrers').select('*').maybeSingle(),sb.from('referrals').select('*').order('created_at',{ascending:false}),sb.rpc('referrer_progress')]).then(function(r){
+    if(r[0].error)throw new Error(r[0].error.message);P.R=r[0].data;P.rows=r[1].data||[];P.prog=r[2].data||{};P.loaded=true;return P;});}
+/* ---------- shell ---------- */
+var NAV=[['home','🏠','হোম'],['refer','➕','রেফার'],['grow','🚀','গ্রোথ'],['share','🎨','শেয়ার'],['more','☰','আরও']];
+var MOD={home:'m-home.js',refer:'m-refer.js',grow:'m-grow.js',share:'m-share.js',more:'m-more.js',levels:'m-levels.js',know:'m-know.js',quote:'m-quote.js'};
+function home(){load(true).then(function(){
+  if(!P.R){sb.from('customers').select('id').maybeSingle().then(function(c){document.getElementById('app').innerHTML=head()+'<div class="k-auth"><div class="k-card"><h3>পার্টনার প্রোফাইল পাওয়া যায়নি</h3><p class="k-note">'+(c.data?'আপনি গ্রাহক অ্যাকাউন্টে লগইন করেছেন। ':'এটি কর্মী অ্যাকাউন্ট হতে পারে — ')+'নিচের লিংক ব্যবহার করুন, অথবা এখানে নতুন পার্টনার হিসেবে যোগ দিন।</p>'+(c.data?'<a class="k-btn full" href="'+CUST+'">☀ গ্রাহক পোর্টালে যান</a>':'<a class="k-btn full" href="../staff/">👔 কর্মী পোর্টাল</a>')+'<button class="k-btn alt full" style="margin-top:8px" onclick="out()">লগআউট</button></div></div>';});return;}
+  tab=Q.get('tab')&&MOD[Q.get('tab')]?Q.get('tab'):(tab&&MOD[tab]?tab:'home');
+  document.getElementById('app').innerHTML='<div class="k-top"><img src="../media/logo-shield.jpg" alt="" onerror="this.src=\'../media/logo-shield.png\'"><div><b>'+K.esc(P.R.name)+'</b><small id="lvl"></small></div><span class="sp"></span><button id="thm" aria-label="থিম বদলান">🌓</button></div><div class="k-wrap"><div id="v"></div></div><nav class="k-nav" id="nv" aria-label="মেনু"></nav>';
+  document.getElementById('thm').onclick=function(){var d=document.documentElement,cur=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';d.dataset.theme=n;K.store.set('theme',n);};
+  show(tab);}).catch(function(e){document.getElementById('app').innerHTML=head()+'<div class="k-auth"><div class="k-card"><div class="k-err">'+K.esc(e.message)+'</div><button class="k-btn full" style="margin-top:10px" onclick="home()">আবার চেষ্টা</button></div></div>';});}
+function badges(){var n=P.rows.filter(function(r){return r.status==='submitted'&&(Date.now()-new Date(r.created_at))>2*864e5;}).length;return {home:n||0};}
+function show(t){tab=t;var b=badges();K.nav(document.getElementById('nv'),NAV.map(function(x){return [x[0],x[1],x[2],b[x[0]]||0];}),t,show);
+  var v=document.getElementById('v');v.innerHTML=K.skeleton(3);window.scrollTo(0,0);
+  js('../referrer/r-core.js').then(function(){return js('../referrer/'+MOD[t]);}).then(function(){return window['TPSR_'+t](v,ctx());}).catch(function(e){v.innerHTML='<div class="k-card"><div class="k-err">'+K.esc(e.message||'লোড হয়নি')+'</div><button class="k-btn full" style="margin-top:10px" id="rt">আবার চেষ্টা</button></div>';var r=document.getElementById('rt');if(r)r.onclick=function(){show(t);};});
+  try{history.replaceState(null,'','?tab='+t);}catch(e){}}
+function ctx(){return {sb:sb,K:K,P:P,CFG:CFG,go:show,reload:function(){return load(true);},out:out,CUST:CUST,lv:LV};}
+/* level system (recognition only — reward amounts are set by company rules) */
+var LV=[[0,'🌱','নতুন পার্টনার'],[1,'🥉','ব্রোঞ্জ'],[3,'🥈','সিলভার'],[7,'🥇','গোল্ড'],[15,'💎','প্ল্যাটিনাম']];
+function level(n){var i=0;LV.forEach(function(l,k){if(n>=l[0])i=k;});return {i:i,cur:LV[i],next:LV[i+1]||null};}
+window.TPSR_level=level;
+boot();
+</script></body></html>
