@@ -5746,7 +5746,7 @@ VIEWS.photolab=function(){
        +'<div style="flex:1;min-width:230px"><b style="font-size:13px">'+esc(it.name)+'</b> <small>('+it.src.width+'×'+it.src.height+'px)</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><select data-f="preset" data-i="'+i+'">'+PRE.map(function(q){return '<option value="'+q.k+'"'+(q.k===it.preset?' selected':'')+'>'+q.n+'</option>';}).join('')+'</select><label>কপি <input type="number" min="0" max="500" data-f="n" data-i="'+i+'" value="'+it.n+'" style="width:64px"></label></div>'
        +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px"><label>মাপ (মিমি) <input type="number" step="0.5" min="8" max="420" data-f="cw" data-i="'+i+'" value="'+f1(b.w)+'" style="width:66px"'+(full?' disabled':'')+'></label>×<input type="number" step="0.5" min="8" max="420" data-f="ch" data-i="'+i+'" value="'+f1(b.h)+'" style="width:66px"'+(full?' disabled':'')+'>'
        +(it.ovr&&!full&&!p.custom?'<button class="btn alt sm" data-pr="'+i+'" title="প্রিসেটের মাপে ফিরুন">↺</button>':'')+'<button class="btn alt sm" data-pq="'+i+'" title="পিস ঘোরান: চওড়া↔উচ্চতা বদলে যাবে">⟳ ঘোরান ('+f1(d.w)+'×'+f1(d.h)+')</button></div>'
-       +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn sm" data-ed="'+i+'">🎨 এডিট / ক্লিন</button><button class="btn alt sm" data-cr="'+i+'">✂ পারস্পেক্টিভ ক্রপ</button>'+(it.orig?'<button class="btn alt sm" data-un="'+i+'">↩ আসল ছবি</button>':'')+(p.pair?'<label class="btn alt sm" style="display:inline-block">➕ '+(it.src2?'পিছনের ছবি বদলান':'পিছনের ছবি')+'<input type="file" accept="image/*" data-back="'+i+'" style="display:none"></label>':'')+'<select data-f="fitm" data-i="'+i+'"><option value="">ফিট: স্বয়ংক্রিয়</option><option value="cover"'+(it.fitm==='cover'?' selected':'')+'>ভরাট (ক্রপ)</option><option value="contain"'+(it.fitm==='contain'?' selected':'')+'>পুরোটা দেখান</option></select><button class="btn alt sm" data-cp="'+i+'">⧉ আরেক সাইজেও</button><button class="btn alt sm" data-rm="'+i+'">🗑</button></div></div></div></div>';}).join(''):'<p class="note">এখনো কোনো ছবি নেই।</p>';
+       +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn sm" data-ed="'+i+'">🎨 এডিট / ক্লিন</button><button class="btn alt sm" data-cr="'+i+'">✂ ক্রপ / পারস্পেক্টিভ</button>'+(it.orig?'<button class="btn alt sm" data-un="'+i+'">↩ আসল ছবি</button>':'')+(p.pair?'<label class="btn alt sm" style="display:inline-block">➕ '+(it.src2?'পিছনের ছবি বদলান':'পিছনের ছবি')+'<input type="file" accept="image/*" data-back="'+i+'" style="display:none"></label>':'')+'<select data-f="fitm" data-i="'+i+'"><option value="">ফিট: স্বয়ংক্রিয়</option><option value="cover"'+(it.fitm==='cover'?' selected':'')+'>ভরাট (ক্রপ)</option><option value="contain"'+(it.fitm==='contain'?' selected':'')+'>পুরোটা দেখান</option></select><button class="btn alt sm" data-cp="'+i+'">⧉ আরেক সাইজেও</button><button class="btn alt sm" data-rm="'+i+'">🗑</button></div></div></div></div>';}).join(''):'<p class="note">এখনো কোনো ছবি নেই।</p>';
       [].forEach.call(document.querySelectorAll('#pl-list canvas[data-th],#pl-list canvas[data-th2]'),function(c){var i=+(c.dataset.th||c.dataset.th2),it=PL.items[i],d=dim(it),k=Math.min(90/d.w,110/d.h),w=Math.round(d.w*k),h=Math.round(d.h*k),side=c.dataset.th2!==undefined?1:0;c.width=w;c.height=h;c.getContext('2d').drawImage(cached(it,side,w,h),0,0);});}
     function refresh(){var R=repack(),prev=Q('#pl-prev'),stat=Q('#pl-stat');prev.innerHTML='';if(!R||!R.sheets.length){stat.textContent=PL.items.length?'কপির সংখ্যা ০ বা সাইজ শিটে ধরছে না।':'';return;}
       var tot=R.total-R.unfit.length,px=Math.round(TPSPrint.SHEETS[PL.sheet].w/25.4*PL.dpi)+'×'+Math.round(TPSPrint.SHEETS[PL.sheet].h/25.4*PL.dpi);stat.innerHTML='✅ মোট <b>'+tot+'</b>টি টুকরো · <b>'+R.sheets.length+'</b>টি শিট · কাগজ ব্যবহার <b>'+Math.round(R.util*100)+'%</b> · প্রতি শিট '+px+' px ('+PL.dpi+' DPI, '+PL.cs.toUpperCase()+')'+(R.unfit.length?' · <span style="color:#dc2626">⚠ '+R.unfit.length+'টি শিটে ধরছে না</span>':'')+(R.sheets.length>1&&R.sheets[R.sheets.length-1].util<.35?' · 💡 শেষ শিটে অনেক ফাঁকা—আরও কপি যোগ করলে কাগজ বাঁচবে':'');
@@ -5796,7 +5796,7 @@ function editor(it,done){var side=0,pr=isPair(it);
    +'<div style="text-align:center"><canvas id="ed-c" style="max-width:100%;border:1px solid #cbd5d1;border-radius:8px;touch-action:none;cursor:grab;background:#fff"></canvas></div><p class="note" style="text-align:center">ছবি টেনে সরান · স্লাইডারে জুম/সোজা করুন · <span id="ed-sz"></span></p>'
    +'<b>📷 ফটোর জন্য</b><div id="ed-fxp" style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px">'+EFX.filter(function(f){return f[3]==='p';}).map(function(f){return '<button class="btn alt sm" data-fx="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div>'
    +'<b>📃 ডকুমেন্ট/স্ক্যানের জন্য</b><div id="ed-fxd" style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px">'+EFX.filter(function(f){return f[3]==='d';}).map(function(f){return '<button class="btn alt sm" data-fx="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div>'
-   +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn sm" id="ed-crop">✂ পারস্পেক্টিভ ক্রপ</button><button class="btn sm" id="ed-ds">📐 অটো সোজা</button><button class="btn alt sm" id="ed-pl">⟲ পিস ঘোরান</button><button class="btn alt sm" id="ed-pr">⟳ পিস ঘোরান</button><button class="btn alt sm" id="ed-rl">↶ ছবি ঘোরান</button><button class="btn alt sm" id="ed-rr">↷ ছবি ঘোরান</button><button class="btn alt sm" id="ed-fl">⇋ উল্টান</button></div>'
+   +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn sm" id="ed-crop">✂ ক্রপ / পারস্পেক্টিভ</button><button class="btn sm" id="ed-ds">📐 অটো সোজা</button><button class="btn alt sm" id="ed-pl">⟲ পিস ঘোরান</button><button class="btn alt sm" id="ed-pr">⟳ পিস ঘোরান</button><button class="btn alt sm" id="ed-rl">↶ ছবি ঘোরান</button><button class="btn alt sm" id="ed-rr">↷ ছবি ঘোরান</button><button class="btn alt sm" id="ed-fl">⇋ উল্টান</button></div>'
    +'<details><summary style="cursor:pointer">🎚 স্লাইডার ও আরও অপশন</summary><div class="rm-g2">'+SL.map(function(r){return '<label>'+r[1]+' <span data-v="'+r[0]+'"></span><br><input type="range" data-s="'+r[0]+'" min="'+r[2]+'" max="'+r[3]+'" step="'+r[4]+'" style="width:100%"></label>';}).join('')+'</div>'
    +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">'+CK.map(function(c){return '<label><input type="checkbox" data-c="'+c[0]+'"> '+c[1]+'</label>';}).join('')+'</div></details>'
    +'<label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="ed-all" style="width:auto"> সব ছবিতে এই এডিট প্রয়োগ করুন</label>'
@@ -5822,30 +5822,61 @@ function editor(it,done){var side=0,pr=isPair(it);
   cv.onpointermove=function(e){if(!drag)return;var r=cv.getBoundingClientRect();E().ox=drag.ox+(e.clientX-drag.x)/r.width;E().oy=drag.oy+(e.clientY-drag.y)/r.height;later();};
   cv.onpointerup=cv.onpointercancel=function(){drag=null;cv.style.cursor='grab';};
   size();draw();}
-/* ---------- perspective crop: drag 4 corners, auto-find a document, flatten to a straight rectangle ---------- */
-function perspective(it,side,done){var src=side?it.src2:it.src;if(!src){toast('ছবি নেই');return;}
-  var k=Math.min(1,560/src.width,430/src.height),q=null,drag=-1;
-  var m=modal('<h3>✂ পারস্পেক্টিভ ক্রপ</h3><p class="note">চারটি কোণ (🟢) টেনে ছবির কাগজ/ডকুমেন্টের কোণে বসান — ট্যাড়া ছবি সোজা আয়তক্ষেত্র হয়ে যাবে।</p><div style="text-align:center"><canvas id="pc" style="max-width:100%;touch-action:none;border:1px solid #cbd5d1;border-radius:8px"></canvas></div>'
-   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:8px"><button class="btn sm" id="pc-auto">🔍 অটো খুঁজুন</button><button class="btn alt sm" id="pc-rs">রিসেট</button><label>আউটপুটের অনুপাত<br><select id="pc-r"><option value="own">ডকুমেন্টের নিজস্ব</option><option value="a4">A4 (২১০×২৯৭)</option><option value="a4l">A4 আড়াআড়ি</option><option value="slot">এই পিসের মাপ</option><option value="sq">১:১</option></select></label></div>'
+/* ---------- crop: normal (rectangle, 8 handles, optional ratio lock) + perspective (4 corners + 4 edge dots + centre = 9 dots) with loupe ---------- */
+function perspective(it,side,done,startMode){var src=side?it.src2:it.src;if(!src){toast('ছবি নেই');return;}
+  var k=Math.min(1,560/src.width,430/src.height),mode=startMode||'n',q=null,R=null,drag=null,W0=src.width,H0=src.height;
+  var m=modal('<h3>✂ ক্রপ</h3><div style="display:flex;gap:6px;margin-bottom:6px"><button class="btn sm" id="pc-m1">▭ সাধারণ ক্রপ</button><button class="btn alt sm" id="pc-m2">⬚ পারস্পেক্টিভ (৯ ডট)</button></div><p class="note" id="pc-n"></p><div style="text-align:center"><canvas id="pc" style="max-width:100%;touch-action:none;border:1px solid #cbd5d1;border-radius:8px;cursor:crosshair"></canvas></div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:8px"><button class="btn sm" id="pc-auto">🔍 অটো খুঁজুন</button><button class="btn alt sm" id="pc-rs">রিসেট</button><button class="btn alt sm" id="pc-all">সবটা</button><label><span id="pc-rl">অনুপাত</span><br><select id="pc-r"><option value="own">স্বাধীন / নিজস্ব</option><option value="slot">এই পিসের মাপ</option><option value="a4">A4 (২১০×২৯৭)</option><option value="a4l">A4 আড়াআড়ি</option><option value="sq">১:১</option><option value="34">৩:৪</option><option value="43">৪:৩</option></select></label></div>'
    +'<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="pc-ok">✔ ক্রপ করুন</button><button class="btn alt" id="pc-x">বাতিল</button></div>');
-  var cv=Q('#pc',m),x=cv.getContext('2d');cv.width=Math.round(src.width*k);cv.height=Math.round(src.height*k);
-  function inset(){var a=.06;q=[[src.width*a,src.height*a],[src.width*(1-a),src.height*a],[src.width*(1-a),src.height*(1-a)],[src.width*a,src.height*(1-a)]];}
-  function draw(){x.clearRect(0,0,cv.width,cv.height);x.drawImage(src,0,0,cv.width,cv.height);x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.rect(0,0,cv.width,cv.height);x.moveTo(q[0][0]*k,q[0][1]*k);for(var i=3;i>=0;i--)x.lineTo(q[i][0]*k,q[i][1]*k);x.closePath();x.fill('evenodd');
-    x.strokeStyle='#16a34a';x.lineWidth=2;x.beginPath();q.forEach(function(p,i){i?x.lineTo(p[0]*k,p[1]*k):x.moveTo(p[0]*k,p[1]*k);});x.closePath();x.stroke();
-    q.forEach(function(p,i){x.fillStyle='#16a34a';x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(p[0]*k,p[1]*k,11,0,7);x.fill();x.stroke();});}
-  function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width/k,(e.clientY-r.top)*cv.height/r.height/k];}
-  cv.onpointerdown=function(e){var p=pos(e),bi=-1,bd=1e9;q.forEach(function(c,i){var d=dist(c,p);if(d<bd){bd=d;bi=i;}});if(bd*k<34){drag=bi;cv.setPointerCapture(e.pointerId);}};
-  cv.onpointermove=function(e){if(drag<0)return;var p=pos(e);q[drag]=[cl(p[0],0,src.width),cl(p[1],0,src.height)];draw();};cv.onpointerup=cv.onpointercancel=function(){drag=-1;};
-  Q('#pc-auto',m).onclick=function(){try{q=findQuad(src);}catch(er){inset();}draw();};Q('#pc-rs',m).onclick=function(){inset();draw();};
+  var cv=Q('#pc',m),x=cv.getContext('2d');cv.width=Math.round(W0*k);cv.height=Math.round(H0*k);
+  function ratio(){var r=Q('#pc-r',m).value;if(r==='slot'){var d=dim(it);return d.w/d.h;}return {a4:210/297,a4l:297/210,sq:1,'34':3/4,'43':4/3}[r]||0;}
+  function inset(a){a=a==null?.06:a;q=[[W0*a,H0*a],[W0*(1-a),H0*a],[W0*(1-a),H0*(1-a)],[W0*a,H0*(1-a)]];}
+  function rectInit(a){a=a==null?.05:a;R={x0:W0*a,y0:H0*a,x1:W0*(1-a),y1:H0*(1-a)};fitRatio();}
+  function fitRatio(){var ar=ratio();if(!ar||!R)return;var w=R.x1-R.x0,h=R.y1-R.y0,cx=(R.x0+R.x1)/2,cy=(R.y0+R.y1)/2;if(w/h>ar)w=h*ar;else h=w/ar;R={x0:cx-w/2,y0:cy-h/2,x1:cx+w/2,y1:cy+h/2};}
+  function pts(){if(mode==='n'){var a=R,mx=(a.x0+a.x1)/2,my=(a.y0+a.y1)/2;return [[a.x0,a.y0],[mx,a.y0],[a.x1,a.y0],[a.x1,my],[a.x1,a.y1],[mx,a.y1],[a.x0,a.y1],[a.x0,my]];}
+    var P=q.slice();for(var i=0;i<4;i++){var b=q[(i+1)%4];P.push([(q[i][0]+b[0])/2,(q[i][1]+b[1])/2]);}P.push([(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4]);return P;}
+  function note(){Q('#pc-n',m).textContent=mode==='n'?'কোণ বা পাশের ডট (🟢) টেনে মাপ ঠিক করুন; ভেতরে ধরে টেনে সরান। ডানদিকের “অনুপাত” দিয়ে মাপ আটকানো যায়।':'চার কোণ + চার পাশের ডট + মাঝের ডট টেনে ট্যাড়া ডকুমেন্টের কোণে বসান — সোজা আয়তক্ষেত্র হবে। পাশের ডট টানলে পুরো ধার সরে; মাঝের ডটে পুরো ফ্রেম সরে। “আউটপুটের অনুপাত” বাছলে ঐ মাপে সোজা হবে।';Q('#pc-rl',m).textContent=mode==='n'?'অনুপাত আটকান':'আউটপুটের অনুপাত';Q('#pc-auto',m).style.display=mode==='n'?'none':'';Q('#pc-m1',m).className='btn sm'+(mode==='n'?'':' alt');Q('#pc-m2',m).className='btn sm'+(mode==='p'?'':' alt');}
+  function draw(){x.clearRect(0,0,cv.width,cv.height);x.drawImage(src,0,0,cv.width,cv.height);x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.rect(0,0,cv.width,cv.height);
+    var P=pts();if(mode==='n'){x.rect(R.x0*k,R.y0*k,(R.x1-R.x0)*k,(R.y1-R.y0)*k);}else{x.moveTo(q[0][0]*k,q[0][1]*k);for(var i=3;i>=0;i--)x.lineTo(q[i][0]*k,q[i][1]*k);x.closePath();}x.fill('evenodd');
+    x.strokeStyle='#16a34a';x.lineWidth=2;x.beginPath();
+    if(mode==='n'){x.strokeRect(R.x0*k,R.y0*k,(R.x1-R.x0)*k,(R.y1-R.y0)*k);x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1;for(var t=1;t<3;t++){x.beginPath();x.moveTo((R.x0+(R.x1-R.x0)*t/3)*k,R.y0*k);x.lineTo((R.x0+(R.x1-R.x0)*t/3)*k,R.y1*k);x.moveTo(R.x0*k,(R.y0+(R.y1-R.y0)*t/3)*k);x.lineTo(R.x1*k,(R.y0+(R.y1-R.y0)*t/3)*k);x.stroke();}}
+    else{q.forEach(function(p,i){i?x.lineTo(p[0]*k,p[1]*k):x.moveTo(p[0]*k,p[1]*k);});x.closePath();x.stroke();x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1;x.beginPath();x.moveTo(P[4][0]*k,P[4][1]*k);x.lineTo(P[6][0]*k,P[6][1]*k);x.moveTo(P[5][0]*k,P[5][1]*k);x.lineTo(P[7][0]*k,P[7][1]*k);x.stroke();}
+    P.forEach(function(p,i){var mid=mode==='n'?(i%2===1):(i>=4&&i<8),ctr=mode==='p'&&i===8;x.fillStyle=ctr?'#f59e0b':(mid?'#0ea5e9':'#16a34a');x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(p[0]*k,p[1]*k,mid||ctr?8:11,0,7);x.fill();x.stroke();});
+    if(drag&&drag.h>=0&&drag.h<(mode==='n'?8:8)){var p=P[drag.h],lr=48,lx=p[0]*k<cv.width/2?cv.width-lr-8:lr+8,ly=lr+8,z=4,sw=lr*2/z/k*k;x.save();x.beginPath();x.arc(lx,ly,lr,0,7);x.clip();x.fillStyle='#fff';x.fillRect(lx-lr,ly-lr,lr*2,lr*2);x.drawImage(src,p[0]-lr/z/k,p[1]-lr/z/k,lr*2/z/k,lr*2/z/k,lx-lr,ly-lr,lr*2,lr*2);x.restore();x.strokeStyle='#16a34a';x.lineWidth=3;x.beginPath();x.arc(lx,ly,lr,0,7);x.stroke();x.strokeStyle='#ef4444';x.lineWidth=1;x.beginPath();x.moveTo(lx-10,ly);x.lineTo(lx+10,ly);x.moveTo(lx,ly-10);x.lineTo(lx,ly+10);x.stroke();}}
+  function pos(e){var r=cv.getBoundingClientRect();return [cl((e.clientX-r.left)*cv.width/r.width/k,0,W0),cl((e.clientY-r.top)*cv.height/r.height/k,0,H0)];}
+  function hit(p){var P=pts(),bi=-1,bd=1e9;P.forEach(function(c,i){var d=dist(c,p);if(d<bd){bd=d;bi=i;}});if(bd*k<30)return bi;if(mode==='n'&&p[0]>R.x0&&p[0]<R.x1&&p[1]>R.y0&&p[1]<R.y1)return 8;return -1;}
+  function moveRect(h,p){var a=R,n={x0:a.x0,y0:a.y0,x1:a.x1,y1:a.y1},ar=ratio(),mn=20;
+    if(h===8){var dx=p[0]-drag.s[0],dy=p[1]-drag.s[1],b=drag.R0;dx=cl(dx,-b.x0,W0-b.x1);dy=cl(dy,-b.y0,H0-b.y1);R={x0:b.x0+dx,y0:b.y0+dy,x1:b.x1+dx,y1:b.y1+dy};return;}
+    if(!ar){if(h===0||h===6||h===7)n.x0=Math.min(p[0],a.x1-mn);if(h===2||h===3||h===4)n.x1=Math.max(p[0],a.x0+mn);if(h===0||h===1||h===2)n.y0=Math.min(p[1],a.y1-mn);if(h===4||h===5||h===6)n.y1=Math.max(p[1],a.y0+mn);R=n;return;}
+    var b=drag.R0,ax,ay,w,hh;
+    if(h%2===0){ax=(h===0||h===6)?b.x1:b.x0;ay=(h===0||h===2)?b.y1:b.y0;w=Math.abs(p[0]-ax);hh=Math.abs(p[1]-ay);if(w/Math.max(hh,1e-6)>ar)hh=w/ar;else w=hh*ar;var sx=(h===0||h===6)?-1:1,sy=(h===0||h===2)?-1:1,x2=ax+sx*w,y2=ay+sy*hh;
+      if(x2<0||x2>W0||y2<0||y2>H0){var f=Math.min(sx<0?ax/w:(W0-ax)/w,sy<0?ay/hh:(H0-ay)/hh);w*=f;hh*=f;x2=ax+sx*w;y2=ay+sy*hh;}
+      R={x0:Math.min(ax,x2),x1:Math.max(ax,x2),y0:Math.min(ay,y2),y1:Math.max(ay,y2)};}
+    else{var cx=(b.x0+b.x1)/2,cy=(b.y0+b.y1)/2;if(h===1||h===5){hh=Math.abs(p[1]-(h===1?b.y1:b.y0));w=hh*ar;}else{w=Math.abs(p[0]-(h===3?b.x0:b.x1));hh=w/ar;}
+      var f2=Math.min(1,2*Math.min(cx,W0-cx)/w,2*Math.min(cy,H0-cy)/hh);w*=f2;hh*=f2;
+      if(h===1)R={x0:cx-w/2,x1:cx+w/2,y1:b.y1,y0:b.y1-hh};else if(h===5)R={x0:cx-w/2,x1:cx+w/2,y0:b.y0,y1:b.y0+hh};else if(h===3)R={y0:cy-hh/2,y1:cy+hh/2,x0:b.x0,x1:b.x0+w};else R={y0:cy-hh/2,y1:cy+hh/2,x1:b.x1,x0:b.x1-w};
+      if(R.y0<0||R.y1>H0||R.x0<0||R.x1>W0)R=b;}}
+  function movePersp(h,p){var b=drag.q0,dx=p[0]-drag.s[0],dy=p[1]-drag.s[1];
+    if(h<4){q[h]=[p[0],p[1]];return;}
+    var ids=h===8?[0,1,2,3]:[h-4,(h-3)%4];var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;ids.forEach(function(i){mnx=Math.min(mnx,b[i][0]);mxx=Math.max(mxx,b[i][0]);mny=Math.min(mny,b[i][1]);mxy=Math.max(mxy,b[i][1]);});
+    dx=cl(dx,-mnx,W0-mxx);dy=cl(dy,-mny,H0-mxy);ids.forEach(function(i){q[i]=[b[i][0]+dx,b[i][1]+dy];});}
+  cv.onpointerdown=function(e){var p=pos(e),h=hit(p);if(h<0)return;drag={h:h,s:p,R0:R&&{x0:R.x0,y0:R.y0,x1:R.x1,y1:R.y1},q0:q&&q.map(function(c){return c.slice();})};cv.setPointerCapture(e.pointerId);draw();};
+  cv.onpointermove=function(e){var p=pos(e);if(!drag){var h=hit(p);cv.style.cursor=h<0?'crosshair':(h===8?'move':'pointer');return;}if(mode==='n')moveRect(drag.h,p);else movePersp(drag.h,p);draw();};
+  cv.onpointerup=cv.onpointercancel=function(){drag=null;draw();};
+  function setMode(mm){mode=mm;if(mm==='n'&&!R)rectInit();if(mm==='p'&&!q){if(R){q=[[R.x0,R.y0],[R.x1,R.y0],[R.x1,R.y1],[R.x0,R.y1]];}else{try{q=findQuad(src);}catch(er){inset();}}}note();draw();}
+  Q('#pc-m1',m).onclick=function(){setMode('n');};Q('#pc-m2',m).onclick=function(){setMode('p');};
+  Q('#pc-r',m).onchange=function(){if(mode==='n'){fitRatio();}draw();};
+  Q('#pc-auto',m).onclick=function(){try{q=findQuad(src);}catch(er){inset();}draw();};Q('#pc-rs',m).onclick=function(){if(mode==='n')rectInit();else inset();draw();};Q('#pc-all',m).onclick=function(){if(mode==='n'){R={x0:0,y0:0,x1:W0,y1:H0};fitRatio();}else{inset(0);}draw();};
   Q('#pc-x',m).onclick=function(){m.remove();};
-  Q('#pc-ok',m).onclick=function(){try{var w=Math.max(dist(q[0],q[1]),dist(q[3],q[2])),h=Math.max(dist(q[0],q[3]),dist(q[1],q[2])),r=Q('#pc-r',m).value;
-      if(r==='a4')h=w*297/210;else if(r==='a4l'){h=w*210/297;}else if(r==='slot'){var d=dim(it);h=w*d.h/d.w;}else if(r==='sq')h=w;
-      var s=Math.min(1,4200/Math.max(w,h));w=Math.max(40,Math.round(w*s));h=Math.max(40,Math.round(h*s));
-      var out=warp(src,q,w,h);if(!it.orig)it.orig=it.src;if(side){it.src2=out;it.v2++;}else{it.src=out;it.v++;}
-      if(!it.ovr&&preOf(it.preset).cover!==false){} /* the flat crop is shown 'contain' for documents so nothing is cut */
-      if(r!=='slot'&&(w/h>1.2||h/w>1.2)&&!it.fitm)it.fitm='contain';
+  Q('#pc-ok',m).onclick=function(){try{var out,w,h,r=Q('#pc-r',m).value;
+      if(mode==='n'){var sx0=Math.round(R.x0),sy0=Math.round(R.y0);w=Math.max(8,Math.round(R.x1-R.x0));h=Math.max(8,Math.round(R.y1-R.y0));out=document.createElement('canvas');out.width=w;out.height=h;out.getContext('2d').drawImage(src,sx0,sy0,w,h,0,0,w,h);}
+      else{w=Math.max(dist(q[0],q[1]),dist(q[3],q[2]));h=Math.max(dist(q[0],q[3]),dist(q[1],q[2]));
+        if(r==='a4')h=w*297/210;else if(r==='a4l'){h=w*210/297;}else if(r==='slot'){var d=dim(it);h=w*d.h/d.w;}else if(r==='sq')h=w;else if(r==='34')h=w*4/3;else if(r==='43')h=w*3/4;
+        var s=Math.min(1,4200/Math.max(w,h));w=Math.max(40,Math.round(w*s));h=Math.max(40,Math.round(h*s));out=warp(src,q,w,h);}
+      if(!it.orig)it.orig=it.src;if(side){it.src2=out;it.v2++;}else{it.src=out;it.v++;}
+      if(mode==='p'&&r!=='slot'&&(w/h>1.2||h/w>1.2)&&!it.fitm)it.fitm='contain';
       m.remove();done();}catch(er){toast(er.message);}};
-  try{q=findQuad(src);}catch(er){inset();}draw();}
+  rectInit();if(mode==='p'){setMode('p');}else{note();draw();}}
 /* ---------- M.D. access list ---------- */
 function acl(){var box=Q('#pl-acl');if(!box)return;
   Promise.all([window.loadProfiles?loadProfiles():Promise.resolve(S.profiles),sb.from('feature_grants').select('user_id').eq('feature','photolab')]).then(function(r){
@@ -5862,8 +5893,6 @@ var _tf=tabsFor;tabsFor=function(){var T=_tf.apply(this,arguments);if(can()&&!T.
   if(['md','owner','hr'].indexOf(me.role)>=0){addBtn();return;}
   sb.rpc('my_features').then(function(r){if(r&&Array.isArray(r.data)){feat=r.data;addBtn();}}).catch(function(){});},500);})();
 })();
-
-
 /* ===== p59a (v18): Project Studio — design library: subjects, motifs, borders, backgrounds, cover layouts (all procedural SVG, no downloads) ===== */
 (function(){
 var PD=window.TPSDesign={};
@@ -5975,7 +6004,124 @@ PD.COVERS=[
 PD.cover=function(k){return PD.COVERS.filter(function(c){return c.k===k;})[0]||PD.COVERS[0];};
 PD.FONTS=[['sans','Noto Sans Bengali, Hind Siliguri, Arial, sans-serif','সাধারণ সান্স'],['serif','Georgia, "Noto Serif Bengali", "Times New Roman", serif','সেরিফ (ক্লাসিক)'],['round','"Trebuchet MS", "Noto Sans Bengali", Verdana, sans-serif','গোলাকার'],['mono','"Courier New", monospace','টাইপরাইটার']];
 })();
-
+/* ===== p59a2 (v19): Project Studio — illustrated design pack: flowers, butterflies, hearts, mandala, rainbow, space, nature, doodles, lace… (covers, borders, backgrounds; procedural SVG) ===== */
+(function(){
+var PD=window.TPSDesign;if(!PD)return;
+function RN(seed){var s=seed||7;return function(){s=(s*9301+49297)%233280;return s/233280;};}
+function n1(v){return (+v).toFixed(1);}
+function G(x,y,rot,sc,op,inner){return '<g transform="translate('+n1(x)+' '+n1(y)+') rotate('+n1(rot||0)+') scale('+(sc==null?1:sc)+')"'+(op==null?'':' opacity="'+op+'"')+'>'+inner+'</g>';}
+/* ---- illustrated elements (all drawn around (0,0)) ---- */
+function flowerI(r,n,c1,c2){var s='',i;for(i=0;i<n;i++)s+='<ellipse cx="0" cy="'+n1(-r*.62)+'" rx="'+n1(r*.34)+'" ry="'+n1(r*.62)+'" fill="'+c1+'" opacity=".92" transform="rotate('+n1(360/n*i)+')"/>';return s+'<circle r="'+n1(r*.27)+'" fill="'+c2+'"/><circle r="'+n1(r*.11)+'" fill="#fff" opacity=".65"/>';}
+function flower(x,y,r,n,c1,c2,op,rot){return G(x,y,rot,1,op,flowerI(r,n,c1,c2));}
+function leaf(x,y,l,ang,c,op){return G(x,y,ang,1,op,'<path d="M0 0Q'+n1(l*.3)+' '+n1(-l*.3)+' '+n1(l)+' 0Q'+n1(l*.3)+' '+n1(l*.3)+' 0 0z" fill="'+c+'"/><path d="M2 0L'+n1(l*.85)+' 0" stroke="#fff" stroke-width="1" opacity=".5"/>');}
+function heart(x,y,s,c,op,rot){var k=s/50;return G(x,y,rot,k,op,'<path d="M0 38C-38 10 -42 -24 -21 -31C-9 -35 0 -27 0 -18C0 -27 9 -35 21 -31C42 -24 38 10 0 38z" fill="'+c+'"/>');}
+function bfly(x,y,s,c1,c2,rot,op){var k=s/100;return G(x,y,rot,k,op,'<g transform="translate(-50 -50)"><path d="M50 48C40 8 4 2 8 30C10 46 35 52 50 50z" fill="'+c1+'"/><path d="M50 48C60 8 96 2 92 30C90 46 65 52 50 50z" fill="'+c1+'"/><path d="M50 52C38 55 14 62 22 80C30 94 46 76 50 56z" fill="'+c2+'"/><path d="M50 52C62 55 86 62 78 80C70 94 54 76 50 56z" fill="'+c2+'"/><circle cx="24" cy="28" r="6" fill="#fff" opacity=".55"/><circle cx="76" cy="28" r="6" fill="#fff" opacity=".55"/><circle cx="31" cy="73" r="4" fill="#fff" opacity=".5"/><circle cx="69" cy="73" r="4" fill="#fff" opacity=".5"/><ellipse cx="50" cy="52" rx="2.8" ry="15" fill="#334155"/><path d="M49 38Q42 24 36 22M51 38Q58 24 64 22" stroke="#334155" stroke-width="1.5" fill="none"/></g>');}
+function sparkle(x,y,r,c,op){return '<path d="M'+n1(x)+' '+n1(y-r)+'Q'+n1(x)+' '+n1(y)+' '+n1(x+r)+' '+n1(y)+'Q'+n1(x)+' '+n1(y)+' '+n1(x)+' '+n1(y+r)+'Q'+n1(x)+' '+n1(y)+' '+n1(x-r)+' '+n1(y)+'Q'+n1(x)+' '+n1(y)+' '+n1(x)+' '+n1(y-r)+'z" fill="'+c+'"'+(op==null?'':' opacity="'+op+'"')+'/>';}
+function star5(x,y,r,c,op){var p=[],i;for(i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p.push(n1(x+Math.cos(a)*rr)+','+n1(y+Math.sin(a)*rr));}return '<polygon points="'+p.join(' ')+'" fill="'+c+'"'+(op==null?'':' opacity="'+op+'"')+'/>';}
+function cloud(x,y,s,c,op){return G(x,y,0,s/100,op,'<g fill="'+c+'"><circle cx="-26" cy="6" r="20"/><circle cx="0" cy="-6" r="28"/><circle cx="28" cy="6" r="22"/><rect x="-46" y="6" width="94" height="20" rx="10"/></g>');}
+function mandalaI(r,a,b){var s='',i,n=12;s+='<circle r="'+r+'" fill="none" stroke="'+a+'" stroke-width="2"/><circle r="'+n1(r*.93)+'" fill="none" stroke="'+b+'" stroke-width="1" stroke-dasharray="3 5"/>';
+  for(i=0;i<n;i++)s+='<ellipse cx="0" cy="'+n1(-r*.8)+'" rx="'+n1(r*.07)+'" ry="'+n1(r*.15)+'" fill="'+a+'" transform="rotate('+(i*360/n)+')"/>';
+  for(i=0;i<n;i++)s+='<path d="M0 '+n1(-r*.62)+'Q'+n1(r*.15)+' '+n1(-r*.45)+' 0 '+n1(-r*.28)+'Q'+n1(-r*.15)+' '+n1(-r*.45)+' 0 '+n1(-r*.62)+'z" fill="none" stroke="'+b+'" stroke-width="1.6" transform="rotate('+(i*360/n+15)+')"/>';
+  for(i=0;i<8;i++)s+='<ellipse cx="0" cy="'+n1(-r*.3)+'" rx="'+n1(r*.07)+'" ry="'+n1(r*.17)+'" fill="'+b+'" opacity=".8" transform="rotate('+(i*45)+')"/>';
+  return s+'<circle r="'+n1(r*.1)+'" fill="'+a+'"/><circle r="'+n1(r*.04)+'" fill="#fff"/>';}
+function mandala(x,y,r,a,b,op,rot){return G(x,y,rot,1,op,mandalaI(r,a,b));}
+function paisley(x,y,s,c,rot,op){return G(x,y,rot,s/100,op,'<path d="M0 50C-40 40-46 -10-12 -40C10 -58 44 -44 40 -14C38 4 20 12 8 4C-2 -2 2 -18 12 -16" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/><path d="M-6 30C-24 22-26 -4-8 -22" fill="none" stroke="'+c+'" stroke-width="3" opacity=".7" stroke-linecap="round"/><circle cx="-6" cy="14" r="4" fill="'+c+'"/>');}
+function blossom(x,y,r,c1,c2,op,rot){return G(x,y,rot,1,op,function(){var s='',i;for(i=0;i<5;i++)s+='<path d="M0 0C'+n1(-r*.55)+' '+n1(-r*.5)+' '+n1(-r*.28)+' '+n1(-r)+' 0 '+n1(-r*.86)+'C'+n1(r*.28)+' '+n1(-r)+' '+n1(r*.55)+' '+n1(-r*.5)+' 0 0z" fill="'+c1+'" transform="rotate('+(i*72)+')"/>';return s+'<circle r="'+n1(r*.16)+'" fill="'+c2+'"/>';}());}
+function bow(x,y,s,c,rot){return G(x,y,rot,s/100,1,'<path d="M0 0C-30-34-60-30-56 0C-52 30-26 24 0 0z" fill="'+c+'"/><path d="M0 0C30-34 60-30 56 0C52 30 26 24 0 0z" fill="'+c+'"/><path d="M-6 6L-30 46L-14 40L-8 54z" fill="'+c+'" opacity=".85"/><path d="M6 6L30 46L14 40L8 54z" fill="'+c+'" opacity=".85"/><circle r="9" fill="'+c+'"/><circle r="9" fill="#fff" opacity=".3"/>');}
+function book(x,y,w,h,c){return '<rect x="'+n1(x)+'" y="'+n1(y)+'" width="'+n1(w)+'" height="'+n1(h)+'" rx="3" fill="'+c+'"/><rect x="'+n1(x)+'" y="'+n1(y+h*.14)+'" width="'+n1(w)+'" height="3" fill="#fff" opacity=".55"/><rect x="'+n1(x)+'" y="'+n1(y+h*.82)+'" width="'+n1(w)+'" height="3" fill="#fff" opacity=".55"/>';}
+function pencil(x,y,len,c,rot){return G(x,y,rot,1,1,'<rect x="0" y="-7" width="'+len+'" height="14" fill="'+c+'"/><polygon points="'+len+',-7 '+(len+22)+',0 '+len+',7" fill="#f4d9a8"/><polygon points="'+(len+14)+',-3 '+(len+22)+',0 '+(len+14)+',3" fill="#334155"/><rect x="-10" y="-7" width="10" height="14" rx="3" fill="#f9a8d4"/><rect x="0" y="-7" width="'+len+'" height="4" fill="#fff" opacity=".28"/>');}
+/* ---- per-side positions for borders: side 0 top,1 right,2 bottom,3 left; t along the side, d inward depth ---- */
+function PT(side,t,d,w,h,m){return side===0?[m+t,m+d]:side===1?[w-m-d,m+t]:side===2?[w-m-t,h-m-d]:[m+d,h-m-t];}
+function sideLen(side,w,h,m){return (side%2?h:w)-2*m;}
+function eachSide(w,h,m,step,fn){var s='',side,L,t,k;for(side=0;side<4;side++){L=sideLen(side,w,h,m);k=0;for(t=step/2;t<L;t+=step){s+=fn(side,t,PT(side,t,0,w,h,m),k++);}}return s;}
+function R4(w,h,m,st,r){return '<rect x="'+m+'" y="'+m+'" width="'+(w-2*m)+'" height="'+(h-2*m)+'" rx="'+(r||0)+'" fill="none" '+st+'/>';}
+var rot4=[0,90,180,270];
+/* ================= BORDERS ================= */
+var B=[
+ {k:'vine',n:'🌸 ফুল-লতা (সচিত্র)',f:function(w,h,a,b){var s=R4(w,h,30,'stroke="'+a+'" stroke-width="1.6"')+R4(w,h,38,'stroke="'+a+'" stroke-width=".7" opacity=".6"');
+   s+=eachSide(w,h,34,40,function(side,t,p,k){var o=k%2;return o?leaf(p[0],p[1],15,side*90+(k%4<2?-35:35),a,.85):flower(p[0],p[1],7,5,b,a,.95);});
+   [[34,34,0],[w-34,34,90],[w-34,h-34,180],[34,h-34,270]].forEach(function(c){s+=flower(c[0],c[1],21,8,b,a,1)+flower(c[0],c[1],10,6,'#fff',b,.8)+leaf(c[0]+(c[2]===0||c[2]===270?24:-24),c[1]+(c[2]<180?24:-24),26,c[2]+45,a,.85);});return s;}},
+ {k:'butterfly',n:'🦋 প্রজাপতি-কোণা',f:function(w,h,a,b){var s=R4(w,h,26,'stroke="'+a+'" stroke-width="2"',10)+R4(w,h,34,'stroke="'+b+'" stroke-width="1" stroke-dasharray="2 6"',6);
+   s+=bfly(60,62,70,b,a,-20,1)+bfly(w-60,62,54,a,b,18,1)+bfly(w-58,h-62,70,b,a,20,1)+bfly(58,h-60,54,a,b,-18,1);
+   s+=eachSide(w,h,30,34,function(side,t,p,k){return k%3===0&&t>70&&t<sideLen(side,w,h,30)-70?sparkle(p[0],p[1],5,b,.8):'';});return s;}},
+ {k:'hearts',n:'💗 হার্ট-মালা',f:function(w,h,a,b){return R4(w,h,40,'stroke="'+a+'" stroke-width="1.4" opacity=".7"',14)+eachSide(w,h,24,28,function(side,t,p,k){return heart(p[0],p[1],11,k%2?a:b,.9,0);});}},
+ {k:'lace',n:'🎀 লেস-কিনারা',f:function(w,h,a,b){var s='',side,L,t,st=26;for(side=0;side<4;side++){L=sideLen(side,w,h,20);var p0=PT(side,0,0,w,h,20),d='M'+n1(p0[0])+' '+n1(p0[1]);for(t=0;t+st<=L+.1;t+=st){var c=PT(side,t+st/2,16,w,h,20),e=PT(side,t+st,0,w,h,20);d+='Q'+n1(c[0])+' '+n1(c[1])+' '+n1(e[0])+' '+n1(e[1]);}s+='<path d="'+d+'" fill="none" stroke="'+a+'" stroke-width="2.2"/>';
+     for(t=st/2;t<L;t+=st){var q=PT(side,t,7,w,h,20);s+='<circle cx="'+n1(q[0])+'" cy="'+n1(q[1])+'" r="2.6" fill="'+b+'"/>';}}
+   return s+R4(w,h,46,'stroke="'+a+'" stroke-width="1.2"',8)+bow(w/2,26,64,b,0);}},
+ {k:'rangoli',n:'🪔 রঙ্গোলি-মান্ডালা কোণা',f:function(w,h,a,b){var s=R4(w,h,30,'stroke="'+a+'" stroke-width="2"')+R4(w,h,38,'stroke="'+b+'" stroke-width=".8"');
+   s+=eachSide(w,h,34,26,function(side,t,p,k){return '<circle cx="'+n1(p[0])+'" cy="'+n1(p[1])+'" r="'+(k%2?2.4:3.6)+'" fill="'+(k%2?b:a)+'"/>';});
+   [[48,48],[w-48,48],[w-48,h-48],[48,h-48]].forEach(function(c){s+=mandala(c[0],c[1],46,a,b,1,0);});return s;}},
+ {k:'paisley',n:'🥭 পেজলি-নকশা',f:function(w,h,a,b){var s=R4(w,h,32,'stroke="'+a+'" stroke-width="1.8"')+R4(w,h,40,'stroke="'+b+'" stroke-width=".8"');
+   s+=eachSide(w,h,34,54,function(side,t,p,k){return k>0?paisley(p[0],p[1],30,k%2?a:b,side*90+(k%2?0:180),.95):'';});
+   [[52,52,0],[w-52,52,90],[w-52,h-52,180],[52,h-52,270]].forEach(function(c){s+=paisley(c[0],c[1],64,a,c[2]+20,1)+flower(c[0],c[1],9,6,b,a,1);});return s;}},
+ {k:'garland',n:'🍃 পাতার মালা',f:function(w,h,a,b){var s=R4(w,h,34,'stroke="'+a+'" stroke-width="1.5" opacity=".8"',0);
+   s+=eachSide(w,h,34,22,function(side,t,p,k){var q=side*90;return leaf(p[0],p[1],17,q+(k%2?50:-50),k%3===0?b:a,.9);});
+   [[34,34],[w-34,34],[w-34,h-34],[34,h-34]].forEach(function(c,i){s+=flower(c[0],c[1],16,6,b,a,1);});return s;}},
+ {k:'cloudstar',n:'☁ মেঘ-তারা',f:function(w,h,a,b){var s=R4(w,h,36,'stroke="'+a+'" stroke-width="1.6" stroke-dasharray="1 9" stroke-linecap="round"',20);
+   s+=cloud(70,56,70,a,.35)+cloud(w-70,56,70,b,.35)+cloud(w-70,h-52,70,a,.3)+cloud(70,h-52,70,b,.3);
+   s+=eachSide(w,h,28,60,function(side,t,p,k){return k%2?star5(p[0],p[1],8,b,.9):sparkle(p[0],p[1],7,a,.8);});return s;}},
+ {k:'rainbow',n:'🌈 রংধনু-ফ্রেম',f:function(w,h){var cs=['#ef4444','#f97316','#facc15','#22c55e','#38bdf8','#6366f1','#a855f7'],s='',i;for(i=0;i<cs.length;i++)s+=R4(w,h,16+i*5,'stroke="'+cs[i]+'" stroke-width="5"',18-i*2);return s;}},
+ {k:'blossom',n:'🌸 চেরি-ব্লসম',f:function(w,h,a,b){var s=R4(w,h,30,'stroke="'+a+'" stroke-width="1.4" opacity=".7"',16),r=RN(5),i;
+   [[0,0,1,1],[w,0,-1,1],[w,h,-1,-1],[0,h,1,-1]].forEach(function(c){var x0=c[0],y0=c[1],sx=c[2],sy=c[3];s+='<path d="M'+x0+' '+(y0+sy*120)+'Q'+(x0+sx*20)+' '+(y0+sy*50)+' '+(x0+sx*70)+' '+(y0+sy*26)+'T'+(x0+sx*150)+' '+y0+'" fill="none" stroke="#8b5a3c" stroke-width="4" stroke-linecap="round" opacity=".75"/>';
+     [[26,86],[44,50],[78,30],[108,12],[18,40],[60,70]].forEach(function(q,ii){s+=blossom(x0+sx*q[0],y0+sy*q[1],ii%2?11:14,ii%2?a:b,'#f59e0b',.95,ii*40);});});return s;}},
+ {k:'bows',n:'🎀 বো-ফিতা',f:function(w,h,a,b){return R4(w,h,26,'stroke="'+a+'" stroke-width="4"',22)+R4(w,h,36,'stroke="'+b+'" stroke-width="1.2" stroke-dasharray="6 5"',16)+bow(w/2,26,76,a,0)+bow(w/2,h-26,76,a,180)+bow(26,h/2,60,b,-90)+bow(w-26,h/2,60,b,90);}},
+ {k:'pencils',n:'✏ রঙিন পেন্সিল',f:function(w,h){var cs=['#ef4444','#f59e0b','#22c55e','#0ea5e9','#8b5cf6','#ec4899'],s='',i,x=34;for(i=0;x<w-120;i++){s+=pencil(x,22,70,cs[i%6],0);s+=pencil(w-x-92,h-22,70,cs[(i+3)%6],0);x+=104;}for(i=0,x=96;x<h-130;i++){s+=pencil(22,x,70,cs[(i+1)%6],90)+pencil(w-22,h-x,70,cs[(i+4)%6],-90);x+=104;}return s;}}
+];
+B.forEach(function(x){PD.BORDERS.push(x);});
+/* ================= BACKGROUNDS ================= */
+function scatter(w,h,n,seed,fn){var r=RN(seed),s='',i;for(i=0;i<n;i++){s+=fn(r()*w,r()*h,r(),i);}return s;}
+var BG=[
+ {k:'florals',n:'🌼 ছোট ফুল ছড়ানো',f:function(w,h,a,b){return scatter(w,h,46,11,function(x,y,q,i){return i%3===0?leaf(x,y,26+q*12,q*360,a,.16):flower(x,y,10+q*8,5+(i%3),i%2?b:a,i%2?a:b,.2,q*70);});}},
+ {k:'butterflies',n:'🦋 প্রজাপতি ছড়ানো',f:function(w,h,a,b){return scatter(w,h,15,21,function(x,y,q,i){return bfly(x,y,52+q*40,i%2?a:b,i%2?b:a,q*80-40,.18);});}},
+ {k:'heartsbg',n:'💗 হার্ট ছড়ানো',f:function(w,h,a,b){return scatter(w,h,34,31,function(x,y,q,i){return heart(x,y,13+q*16,i%2?a:b,.17,q*40-20);});}},
+ {k:'sparkles',n:'✨ তারা-ঝিকিমিকি',f:function(w,h,a,b){return scatter(w,h,60,41,function(x,y,q,i){return i%4===0?star5(x,y,7+q*7,b,.26):sparkle(x,y,6+q*9,i%2?a:b,.26);});}},
+ {k:'mandalabg',n:'🕉 মান্ডালা (বড়, হালকা)',f:function(w,h,a,b){return mandala(w/2,h*.54,340,a,b,.07,0)+mandala(60,60,90,a,b,.08,0)+mandala(w-60,h-60,90,a,b,.08,0);}},
+ {k:'watercolor',n:'🎨 ওয়াটারকালার',f:function(w,h,a,b){return '<defs><filter id="wcb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="38"/></filter></defs><g filter="url(#wcb)"><circle cx="'+w*.1+'" cy="'+h*.08+'" r="150" fill="'+a+'" opacity=".30"/><circle cx="'+w*.92+'" cy="'+h*.2+'" r="120" fill="'+b+'" opacity=".28"/><circle cx="'+w*.15+'" cy="'+h*.75+'" r="140" fill="'+b+'" opacity=".24"/><circle cx="'+w*.85+'" cy="'+h*.92+'" r="170" fill="'+a+'" opacity=".26"/></g>';}},
+ {k:'polka',n:'⚪ পোলকা-ডট',f:function(w,h,a,b){return '<defs><pattern id="pk" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="5" fill="'+a+'" opacity=".14"/><circle cx="33" cy="33" r="5" fill="'+b+'" opacity=".16"/></pattern></defs><rect width="100%" height="100%" fill="url(#pk)"/>';}},
+ {k:'sky',n:'☁ আকাশ ও মেঘ',f:function(w,h,a,b){return '<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#sk)"/>'+cloud(w*.18,h*.1,120,'#fff',.8)+cloud(w*.8,h*.2,90,'#fff',.7)+cloud(w*.3,h*.9,110,b,.12)+cloud(w*.85,h*.82,90,a,.1);}},
+ {k:'doodles',n:'✏ স্কুল-ডুডল',f:function(w,h,a,b){var D=['<path d="M-12 8L8 -12L14 -6L-6 14z M-12 8L-16 16L-6 14" fill="none" stroke="C" stroke-width="2"/>','<circle r="5" fill="none" stroke="C" stroke-width="2"/><ellipse rx="16" ry="6" fill="none" stroke="C" stroke-width="2"/><ellipse rx="16" ry="6" transform="rotate(60)" fill="none" stroke="C" stroke-width="2"/><ellipse rx="16" ry="6" transform="rotate(120)" fill="none" stroke="C" stroke-width="2"/>','<path d="M0 -14C-10 -14-14 -4-8 4C-4 9-4 12-4 14H4C4 12 4 9 8 4C14 -4 10 -14 0 -14zM-4 18H4" fill="none" stroke="C" stroke-width="2"/>','<path d="M-16 6L16 -10L4 14L2 4z" fill="none" stroke="C" stroke-width="2"/>','<path d="M-14 -10H14V10H-14zM-8 -10V-2M-2 -10V-4M4 -10V-2M10 -10V-4" fill="none" stroke="C" stroke-width="2"/>','<path d="M-12 12V-8H0Q12 -8 12 2T0 12z" fill="none" stroke="C" stroke-width="2"/>'];
+   return scatter(w,h,38,51,function(x,y,q,i){return G(x,y,q*60-30,1.9,.24,D[i%D.length].replace(/"C"/g,'"'+(i%2?a:b)+'"'));});}},
+ {k:'sunray',n:'🌅 সূর্য-রশ্মি',f:function(w,h,a,b){var s='<g opacity=".11">',i,n=14,sp=w*3/n;for(i=0;i<n;i+=2){var x0=-w+i*sp;s+='<path d="M'+n1(w/2)+' -60L'+n1(x0)+' '+h+'L'+n1(x0+sp)+' '+h+'z" fill="'+(i%4?a:b)+'"/>';}return s+'</g>';}},
+ {k:'leafpat',n:'🌿 পাতার নকশা',f:function(w,h,a,b){return scatter(w,h,50,61,function(x,y,q,i){return leaf(x,y,30+q*18,q*360,i%2?a:b,.17);});}}
+];
+BG.forEach(function(x){PD.BGS.push(x);});
+/* ================= COVERS ================= */
+var C=[
+ {k:'garden',n:'🌷 ফুলের বাগান',al:'center',bd:'vine',bg:'florals',deco:function(w,h,a,b){var s='<rect width="'+w+'" height="'+h+'" fill="#fffdf9"/><path d="M0 '+(h-170)+'Q'+w*.25+' '+(h-230)+' '+w*.5+' '+(h-175)+'T'+w+' '+(h-190)+'V'+h+'H0z" fill="'+a+'" opacity=".16"/><path d="M0 '+(h-110)+'Q'+w*.3+' '+(h-160)+' '+w*.6+' '+(h-110)+'T'+w+' '+(h-125)+'V'+h+'H0z" fill="'+b+'" opacity=".2"/>',i,r=RN(3);
+   for(i=0;i<15;i++){var x=40+i*(w-80)/14,y=h-70-r()*36;s+='<path d="M'+n1(x)+' '+h+'Q'+n1(x+(r()-.5)*20)+' '+n1(y+40)+' '+n1(x)+' '+n1(y)+'" stroke="#4d7c0f" stroke-width="3" fill="none"/>'+leaf(x,y+34,22,-30,'#65a30d',.9)+flower(x,y,15+r()*8,5+(i%3),i%2?b:a,'#fbbf24',1,r()*50);}
+   s+=bfly(120,200,64,a,b,-20,.9)+bfly(w-130,260,50,b,a,25,.85);return s;}},
+ {k:'butterfly',n:'🦋 প্রজাপতি-উড়ান',al:'center',bd:'butterfly',bg:'grad',deco:function(w,h,a,b){var s='',r=RN(9),i;for(i=0;i<9;i++){s+=bfly(60+r()*(w-120),60+r()*(h-120),34+r()*46,i%2?a:b,i%2?b:a,r()*90-45,.28+r()*.3);}
+   s+=bfly(w*.18,h*.12,120,a,b,-18,1)+bfly(w*.84,h*.9,110,b,a,16,1);for(i=0;i<18;i++){s+=sparkle(r()*w,r()*h,4+r()*6,b,.5);}return s;}},
+ {k:'mandala',n:'🪷 মান্ডালা (ভারতীয় নকশা)',al:'center',bd:'rangoli',bg:'white',deco:function(w,h,a,b){return '<rect width="'+w+'" height="'+h+'" fill="#fffaf2"/>'+mandala(w/2,h*.5,400,a,b,.1,0)+mandala(w/2,h*.5,300,b,a,.08,15)+mandala(w/2,70,56,a,b,.9,0)+mandala(w/2,h-70,56,a,b,.9,0)+paisley(90,h-120,90,b,200,.55)+paisley(w-90,h-120,90,b,160,.55)+paisley(90,120,90,a,-20,.45)+paisley(w-90,120,90,a,20,.45);}},
+ {k:'rainbow',n:'🌈 রংধনু ও মেঘ',al:'center',bd:'cloudstar',bg:'sky',deco:function(w,h,a,b){var cs=['#ef4444','#f97316','#facc15','#22c55e','#38bdf8','#6366f1','#a855f7'],s='<rect width="'+w+'" height="'+h+'" fill="#f4fbff"/>',i;
+   for(i=0;i<cs.length;i++)s+='<path d="M'+(w/2-300+i*14)+' 270A'+(300-i*14)+' '+(300-i*14)+' 0 0 1 '+(w/2+300-i*14)+' 270" fill="none" stroke="'+cs[i]+'" stroke-width="14" opacity=".55"/>';
+   s+=cloud(w/2-296,285,120,'#fff',1)+cloud(w/2+296,285,120,'#fff',1)+cloud(130,h-140,100,'#e0f2fe',1)+cloud(w-120,h-100,120,'#e0f2fe',1);
+   for(i=0;i<16;i++)s+=sparkle(40+((i*173)%(w-80)),60+((i*307)%(h-120)),5+(i%4)*2,i%2?b:a,.5);return s;}},
+ {k:'watercolor',n:'🎨 ওয়াটারকালার ফ্রেম',al:'center',bd:'line',bg:'watercolor',deco:function(w,h,a,b){return '<rect width="'+w+'" height="'+h+'" fill="#fffefc"/><defs><filter id="wcc" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="30"/></filter></defs><g filter="url(#wcc)"><ellipse cx="120" cy="120" rx="260" ry="190" fill="'+a+'" opacity=".5"/><ellipse cx="'+(w-90)+'" cy="210" rx="200" ry="150" fill="'+b+'" opacity=".42"/><ellipse cx="110" cy="'+(h-170)+'" rx="220" ry="170" fill="'+b+'" opacity=".42"/><ellipse cx="'+(w-120)+'" cy="'+(h-110)+'" rx="250" ry="190" fill="'+a+'" opacity=".5"/></g><rect x="58" y="58" width="'+(w-116)+'" height="'+(h-116)+'" rx="26" fill="#fff" opacity=".74"/><rect x="58" y="58" width="'+(w-116)+'" height="'+(h-116)+'" rx="26" fill="none" stroke="'+a+'" stroke-width="2"/>'+flower(w-70,70,22,6,b,a,1)+flower(70,h-70,22,6,b,a,1)+leaf(w-92,88,26,135,a,.9)+leaf(92,h-88,26,-45,a,.9);}},
+ {k:'hearts',n:'💖 হার্ট ও স্পার্কল',al:'center',bd:'hearts',bg:'heartsbg',deco:function(w,h,a,b){var s='<rect width="'+w+'" height="'+h+'" fill="#fff8fb"/>',r=RN(13),i;for(i=0;i<22;i++)s+=heart(30+r()*(w-60),30+r()*(h-60),10+r()*22,i%2?a:b,.22+r()*.2,r()*50-25);s+=heart(w/2,h-120,76,a,.85,0)+heart(w/2-54,h-92,36,b,.85,-18)+heart(w/2+54,h-92,36,b,.85,18);for(i=0;i<20;i++)s+=sparkle(r()*w,r()*h,4+r()*7,b,.6);return s;}},
+ {k:'shelf',n:'📚 বইয়ের তাক',al:'center',bd:'double',bg:'cream',deco:function(w,h,a,b){var cs=[a,b,'#475569','#0ea5e9','#e11d48','#16a34a','#7c3aed','#f59e0b'],s='<rect x="0" y="'+(h-176)+'" width="'+w+'" height="176" fill="'+a+'" opacity=".1"/>',x=48,i=0,r=RN(17);
+   while(x<w-90){var bw=26+r()*22,bh=80+r()*70;s+=book(x,h-96-bh,bw,bh,cs[i%8]);x+=bw+4;i++;if(i===7){s+='<g transform="translate('+(x+20)+' '+(h-96)+')"><path d="M0 0L10 -44H40L50 0z" fill="#b45309"/><path d="M25 -44Q25 -80 5 -88M25 -44Q25 -72 45 -84" stroke="#16a34a" stroke-width="3" fill="none"/>'+leaf(5,-88,24,-30,'#16a34a',1)+leaf(45,-84,24,-150,'#16a34a',1)+'</g>';x+=80;}}
+   s+='<rect x="30" y="'+(h-96)+'" width="'+(w-60)+'" height="12" rx="3" fill="#92400e"/><rect x="30" y="'+(h-84)+'" width="'+(w-60)+'" height="6" fill="#78350f" opacity=".6"/>';return s;}},
+ {k:'space',n:'🚀 স্পেস ও রকেট',al:'center',dark:1,bd:'neon',bg:'white',deco:function(w,h,a,b){var s='<defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset=".6" stop-color="#1b1b4b"/><stop offset="1" stop-color="'+a+'"/></linearGradient></defs><rect width="'+w+'" height="'+h+'" fill="url(#spg)"/>',r=RN(23),i;
+   for(i=0;i<90;i++)s+='<circle cx="'+n1(r()*w)+'" cy="'+n1(r()*h)+'" r="'+n1(.6+r()*1.8)+'" fill="#fff" opacity="'+n1(.35+r()*.6)+'"/>';
+   for(i=0;i<6;i++)s+=sparkle(r()*w,r()*h,6+r()*7,'#fde68a',.8);
+   s+='<circle cx="'+(w-120)+'" cy="150" r="64" fill="'+b+'" opacity=".95"/><ellipse cx="'+(w-120)+'" cy="150" rx="104" ry="18" fill="none" stroke="#fff" stroke-width="5" opacity=".7" transform="rotate(-22 '+(w-120)+' 150)"/><circle cx="'+(w-136)+'" cy="132" r="14" fill="#000" opacity=".12"/><circle cx="110" cy="'+(h-210)+'" r="34" fill="#94a3b8"/><circle cx="100" cy="'+(h-222)+'" r="8" fill="#64748b"/><circle cx="122" cy="'+(h-196)+'" r="6" fill="#64748b"/>';
+   s+=G(w-150,h-170,35,1.1,1,'<path d="M0 -70C22 -48 22 -10 14 30H-14C-22 -10 -22 -48 0 -70z" fill="#f1f5f9"/><circle cx="0" cy="-26" r="10" fill="'+b+'"/><path d="M-14 30L-32 52L-14 46zM14 30L32 52L14 46z" fill="#ef4444"/><path d="M-9 34Q0 80 9 34z" fill="#f59e0b"/>');
+   return s+'<path d="M0 '+(h-70)+'Q'+w*.3+' '+(h-130)+' '+w*.6+' '+(h-70)+'T'+w+' '+(h-90)+'V'+h+'H0z" fill="#0b1026" opacity=".5"/>';}},
+ {k:'nature',n:'⛰ প্রকৃতি (পাহাড়–সূর্য)',al:'center',bd:'none',bg:'white',deco:function(w,h,a,b){var s='<defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".55" stop-color="#fff7e6"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="'+w+'" height="'+h+'" fill="url(#ng)"/>';
+   s+='<circle cx="'+(w-150)+'" cy="150" r="58" fill="#fbbf24" opacity=".9"/><circle cx="'+(w-150)+'" cy="150" r="82" fill="#fbbf24" opacity=".25"/>'+cloud(150,130,110,'#fff',.95)+cloud(w*.52,90,80,'#fff',.9);
+   s+='<path d="M0 '+(h-250)+'L'+w*.18+' '+(h-380)+'L'+w*.36+' '+(h-260)+'L'+w*.55+' '+(h-420)+'L'+w*.78+' '+(h-270)+'L'+w+' '+(h-340)+'V'+h+'H0z" fill="'+a+'" opacity=".3"/>';
+   s+='<path d="M0 '+(h-170)+'Q'+w*.25+' '+(h-250)+' '+w*.5+' '+(h-180)+'T'+w+' '+(h-200)+'V'+h+'H0z" fill="'+a+'" opacity=".55"/><path d="M0 '+(h-100)+'Q'+w*.3+' '+(h-160)+' '+w*.65+' '+(h-100)+'T'+w+' '+(h-120)+'V'+h+'H0z" fill="'+a+'"/>';
+   var r=RN(29),i;for(i=0;i<9;i++){var x=40+i*(w-80)/8+r()*20,y=h-120+r()*30;s+='<rect x="'+n1(x-3)+'" y="'+n1(y)+'" width="6" height="24" fill="#78350f"/><path d="M'+n1(x)+' '+n1(y-52)+'L'+n1(x-22)+' '+n1(y+6)+'H'+n1(x+22)+'z" fill="#15803d"/><path d="M'+n1(x)+' '+n1(y-30)+'L'+n1(x-26)+' '+n1(y+18)+'H'+n1(x+26)+'z" fill="#166534"/>';}
+   s+='<path d="M120 230q10-12 20 0q10-12 20 0M210 190q8-10 16 0q8-10 16 0" stroke="#334155" stroke-width="2.5" fill="none"/>';return s;}},
+ {k:'doodle',n:'✏ স্কুল-ডুডল',al:'left',bd:'pencils',bg:'doodles',deco:function(w,h,a,b){return '<rect width="'+w+'" height="'+h+'" fill="#fffdf4"/><path d="M0 '+(h-200)+'Q'+w*.3+' '+(h-260)+' '+w*.6+' '+(h-210)+'T'+w+' '+(h-230)+'V'+h+'H0z" fill="'+b+'" opacity=".16"/>'+paperPlane(w-170,h-250,a)+star5(110,h-190,22,b,.9)+star5(150,h-150,13,a,.8)+sparkle(w-120,160,12,b,.9)+sparkle(110,170,9,a,.9);}},
+ {k:'lace',n:'🎀 লেস ও ফিতা (মার্জিত)',al:'center',bd:'lace',bg:'white',deco:function(w,h,a,b){var s='<rect width="'+w+'" height="'+h+'" fill="#fffafa"/>',i;s+='<rect x="70" y="70" width="'+(w-140)+'" height="'+(h-140)+'" rx="30" fill="none" stroke="'+a+'" stroke-width="1.4"/>';
+   for(i=0;i<8;i++){s+=flower(70+i*(w-140)/7,70,9,6,b,a,.9);s+=flower(70+i*(w-140)/7,h-70,9,6,b,a,.9);}s+=bow(w/2,70,90,a,0)+bow(w/2,h-70,70,b,180);s+=mandala(w/2,h*.5,260,a,b,.07,0);return s;}},
+ {k:'paisleycv',n:'🥭 পেজলি রাজকীয়',al:'center',bd:'paisley',bg:'white',deco:function(w,h,a,b){var s='<rect width="'+w+'" height="'+h+'" fill="'+a+'" opacity=".06"/><rect width="'+w+'" height="'+h+'" fill="#fffdf7" opacity=".85"/>',i;for(i=0;i<7;i++)s+=paisley(90+i*(w-180)/6,h-96,70,i%2?a:b,i%2?20:-20,.8)+paisley(90+i*(w-180)/6,96,70,i%2?b:a,180+(i%2?20:-20),.8);return s+mandala(w/2,h*.52,230,b,a,.09,0);}}
+];
+function paperPlane(x,y,c){return G(x,y,-12,1,1,'<path d="M-60 0L70 -34L28 40L8 12z" fill="'+c+'" opacity=".85"/><path d="M8 12L70 -34M8 12L4 36L28 40" fill="none" stroke="#fff" stroke-width="2"/><path d="M-80 20q20 10 40 -6" stroke="'+c+'" stroke-width="2" fill="none" stroke-dasharray="3 6"/>');}
+C.forEach(function(x){PD.COVERS.push(x);});
+})();
 /* ===== p59b (v18): Project Studio core — cover maker, multi-page editable project, pagination, paper saving, export ===== */
 (function(){
 var PD=window.TPSDesign,PW=794,PH=1123,MX=76,MT=72,MB=80;
@@ -6005,7 +6151,8 @@ PJ.css=function(){var c=PJ.colors();return '.pj-page{width:'+PW+'px;height:'+PH+
 PJ.coverHtml=function(cov,opt){cov=cov||PJ.cov;opt=opt||{};var d=PD.cover(cov.design),sj=PD.subj(cov.subj),a=cov.c1||sj.c1,b=cov.c2||sj.c2,bd=cov.border||d.bd,bgk=cov.bg||d.bg,dark=d.dark,ed=opt.edit?' contenteditable="true"':'',
   ink=dark?'#fff':'#1f2937',acc=dark?b:a,pad=d.pad||[70,70],al=d.al==='left'?'flex-start':'center',topLight=d.head==='light';
  var svg=PD.pageSvg(PW,PH,{c1:a,c2:b,bg:bgk,border:bd},d.deco(PW,PH,a,b,sj.m)),ff=(PD.FONTS.filter(function(f){return f[0]===cov.font;})[0]||PD.FONTS[0])[1];
- var logo=cov.logo?'<img src="'+X(cov.logo)+'" style="width:128px;height:128px;object-fit:contain;border-radius:'+(cov.logoShape==='sq'?'12px':'50%')+';background:#fff;border:4px solid '+(topLight?'#fff':b)+';padding:4px;box-sizing:border-box">':(opt.edit?'<div style="width:128px;height:128px;border-radius:50%;border:3px dashed '+acc+'88;display:flex;align-items:center;justify-content:center;color:'+acc+';font-size:13px">LOGO</div>':'');
+ var lw=Math.max(50,Math.min(420,+cov.logoW||128)),lsh=cov.logoShape||'',lar=lsh==='wide'?1.5:lsh==='natural'?(cov.logoAR||1):lsh==='oval'?1.25:1,lh=Math.min(360,Math.round(lw/lar)),lbr=lsh===''?'50%':lsh==='sq'?'12px':(lsh==='wide'||lsh==='natural')?'10px':lsh==='arch'?Math.round(lw/2)+'px '+Math.round(lw/2)+'px 10px 10px':lsh==='oval'?'50%':'0',lfit=(lsh==='natural'||cov.logoFit==='contain'||(!cov.logoFit&&(lsh===''||lsh==='sq')))?'contain':'cover',lbd=cov.logoB==='0'?'0':'4px solid '+(topLight?'#fff':b),lpd=lfit==='contain'&&cov.logoB!=='0'?'4px':'0';
+ var logo=cov.logo?'<img src="'+X(cov.logo)+'" style="width:'+lw+'px;height:'+lh+'px;object-fit:'+lfit+';border-radius:'+lbr+';'+(lfit==='contain'&&cov.logoB==='0'?'':'background:#fff;')+'border:'+lbd+';padding:'+lpd+';box-sizing:border-box;box-shadow:'+(cov.logoB==='0'?'none':'0 3px 10px rgba(0,0,0,.18)')+'">':(opt.edit?'<div style="width:'+lw+'px;height:'+lh+'px;border-radius:'+lbr+';border:3px dashed '+acc+'88;display:flex;align-items:center;justify-content:center;color:'+acc+';font-size:13px">LOGO / ছবি</div>':'');
  var f=cov.fields.filter(function(x){return x.k||x.v;}),cols=+cov.cols||1,rows='';
  if(cols===2){for(var i=0;i<f.length;i+=2)rows+='<tr>'+[f[i],f[i+1]].map(function(x,j){return x?'<td style="width:'+(j?'':'')+'"><b style="color:'+acc+'">'+X(x.k)+':</b> <span'+(opt.edit?' contenteditable="true" data-cfv="'+(cov.fields.indexOf(x))+'"':'')+' style="display:inline-block;min-width:90px;border-bottom:1px solid '+ink+'66">'+X(x.v||'')+'</span></td>':'<td></td>';}).join('')+'</tr>';}
  else f.forEach(function(x){rows+='<tr><td style="white-space:nowrap;width:210px"><b style="color:'+acc+'">'+X(x.k)+'</b></td><td style="width:14px">:</td><td><span'+(opt.edit?' contenteditable="true" data-cfv="'+cov.fields.indexOf(x)+'"':'')+' style="display:block;min-width:220px;border-bottom:1px solid '+ink+'66;padding:0 4px">'+X(x.v||'')+'</span></td></tr>';});
@@ -6062,7 +6209,7 @@ PJ.layout=function(){
      var sp=trySplit(b,sec,queue);if(sp)continue;bd.appendChild(el);cur.els.push(el);newPage(sec);continue;}
    var sp2=trySplit(b,sec,queue);if(sp2)continue;
    /* keep heading with next block */
-   var carry=[];while(cur.els.length>1&&/^h[12]$/.test(cur.els[cur.els.length-1].dataset.t)){carry.unshift(cur.els.pop());}
+   var carry=[];while(cur.els.length>1&&/^h[123]$/.test(cur.els[cur.els.length-1].dataset.t)){carry.unshift(cur.els.pop());}
    newPage(sec);carry.forEach(function(c){bd.appendChild(c);cur.els.push(c);});queue.unshift(b);}
  });
  function trySplit(b,sec,queue){ /* fill the rest of the current page with part of b; push remainder to queue (as next page's first) */
@@ -6142,14 +6289,14 @@ function redo(){UI.refresh(true);}
 /* ---- cover panel ---- */
 function pCover(p){var c=PJ.cov;p.innerHTML='<div class="pj-g"><label>বিষয়<br>'+sel('cv-sj',PD.SUBJ.map(function(s){return [s.k,s.en+' — '+s.bn];}),c.subj)+'</label><label>লেভেল (ঘর-সেট)<br>'+sel('cv-lv',[['school','স্কুল'],['college','কলেজ/বিশ্ববিদ্যালয়']],c.level)+'</label><label>কভারের লেখার ফন্ট<br>'+sel('cv-ft',PD.FONTS.map(function(f){return [f[0],f[2]];}),c.font)+'</label><label>ঘরের কলাম<br>'+sel('cv-co',[['1','১ কলাম'],['2','২ কলাম']],String(c.cols))+'</label></div>'
   +'<p class="note" style="margin:8px 0 2px">ডিজাইন বেছে নিন (বিষয়ের রং ও আইকন নিজে থেকে বসে):</p><div class="pj-dz" id="cv-dz">'+PD.COVERS.map(function(d){return '<div data-d="'+d.k+'" class="'+(d.k===c.design?'on':'')+'"><div class="pj-th"><div>'+PJ.coverHtml(Object.assign({},c,{design:d.k,inst:c.inst,fields:c.fields.slice(0,3)}),{})+'</div></div>'+X(d.n)+'</div>';}).join('')+'</div>'
-  +'<div class="pj-g" style="margin-top:8px"><label>প্রতিষ্ঠানের নাম (উপরে)<input id="cv-in" value="'+X(c.inst)+'"></label><label>ঠিকানা<input id="cv-ad" value="'+X(c.addr)+'"></label><label>শিরোনাম লেবেল<input id="cv-lb" value="'+X(c.label)+'"></label><label>প্রজেক্টের বিষয়/টপিক<input id="cv-tp" value="'+X(c.topic)+'"></label><label>উপ-শিরোনাম<input id="cv-sb" value="'+X(c.sub)+'"></label><label>লোগো / প্রতিষ্ঠানের ছবি<input type="file" id="cv-lg" accept="image/*"></label><label>লোগোর আকার<br>'+sel('cv-ls',[['','গোল'],['sq','চৌকো']],c.logoShape||'')+'</label>'+(c.logo?'<label>&nbsp;<br>'+btn('cv-lx','✖ লোগো সরান')+'</label>':'')+'</div>'
+  +'<div class="pj-g" style="margin-top:8px"><label>প্রতিষ্ঠানের নাম (উপরে)<input id="cv-in" value="'+X(c.inst)+'"></label><label>ঠিকানা<input id="cv-ad" value="'+X(c.addr)+'"></label><label>শিরোনাম লেবেল<input id="cv-lb" value="'+X(c.label)+'"></label><label>প্রজেক্টের বিষয়/টপিক<input id="cv-tp" value="'+X(c.topic)+'"></label><label>উপ-শিরোনাম<input id="cv-sb" value="'+X(c.sub)+'"></label><label>লোগো / প্রতিষ্ঠানের ছবি<input type="file" id="cv-lg" accept="image/*"></label><label>আকৃতি<br>'+sel('cv-ls',[['','গোল'],['sq','গোলকোণা চৌকো'],['wide','স্কুলের ছবি (৩:২ আয়ত)'],['natural','ছবির নিজস্ব মাপ'],['oval','ডিম্বাকার'],['arch','আর্চ'],['rect','সোজা চৌকো']],c.logoShape||'')+'</label><label>আকার: <b id="cv-lwv">'+(c.logoW||128)+'</b>px<input type="range" id="cv-lw" min="50" max="420" step="2" value="'+(c.logoW||128)+'"></label><label>ভরাট<br>'+sel('cv-lf',[['','অটো'],['contain','পুরো ছবি দেখান (লোগো)'],['cover','ফ্রেম ভরান (ছবি)']],c.logoFit||'')+'</label><label>বর্ডার<br>'+sel('cv-lb2',[['1','আছে'],['0','নেই']],c.logoB||'1')+'</label>'+(c.logo?'<label>&nbsp;<br>'+btn('cv-lx','✖ লোগো সরান')+'</label>':'')+'</div>'
   +'<h4 style="margin:12px 0 4px">📝 ছাত্র/ছাত্রীর তথ্য (ঘর যোগ বা বাদ দিন)</h4><div id="cv-fl">'+c.fields.map(function(f,i){return '<div class="pj-fr" data-i="'+i+'"><input class="fk" value="'+X(f.k)+'" placeholder="ঘরের নাম"><input class="fv" value="'+X(f.v)+'" placeholder="মান"><button class="btn alt sm" data-m="up">↑</button><button class="btn alt sm" data-m="dn">↓</button><button class="btn alt sm" data-m="x">✖</button></div>';}).join('')+'</div>'+btn('cv-add','➕ নতুন ঘর')+' '+btn('cv-b','👥 ক্লাসের সবার কভার একসাথে (ব্যাচ)');
   var A=function(id,fn,ev){Q(id,p)[ev||'onchange']=fn;};
   A('#cv-sj',function(){c.subj=this.value;c.c1=c.c2='';PJ.st.c1=PJ.st.c2='';redo();panel();});A('#cv-lv',function(){c.level=this.value;if(confirm('ঘরগুলো '+(this.value==='school'?'স্কুল':'কলেজ')+'-এর তালিকায় বদলাবেন? (লেখা মান মুছে যাবে)')){c.fields=(this.value==='school'?['Name','Class','Section','Roll No.','Subject','Session','Submitted To']:['Name','Course / Stream','Semester','University Roll No.','Registration No.','Department','Paper / Subject Code','Session','Supervisor / Guide']).map(function(k){return {k:k,v:''};});}redo();panel();});
   A('#cv-ft',function(){c.font=this.value;redo();});A('#cv-co',function(){c.cols=+this.value;redo();});
   Q('#cv-dz',p).onclick=function(e){var d=e.target.closest('[data-d]');if(!d)return;c.design=d.dataset.d;c.border=c.bg='';redo();panel();};
   [['#cv-in','inst'],['#cv-ad','addr'],['#cv-lb','label'],['#cv-tp','topic'],['#cv-sb','sub']].forEach(function(m){Q(m[0],p).oninput=function(){c[m[1]]=this.value;UI.refresh(true);};});
-  A('#cv-lg',function(){var f=this.files[0];if(f)fileURL(f,420).then(function(u){c.logo=u;redo();panel();}).catch(toastE);});A('#cv-ls',function(){c.logoShape=this.value;redo();});var lx=Q('#cv-lx',p);if(lx)lx.onclick=function(){c.logo='';redo();panel();};
+  A('#cv-lg',function(){var f=this.files[0];if(f)fileURL(f,1000).then(function(u){c.logo=u;var im=new Image();im.onload=function(){c.logoAR=im.width/im.height;if(c.logoShape==='natural')redo();};im.src=u;redo();panel();}).catch(function(e){toast(String(e&&e.message||e));});});A('#cv-ls',function(){c.logoShape=this.value;redo();});A('#cv-lf',function(){c.logoFit=this.value;redo();});A('#cv-lb2',function(){c.logoB=this.value;redo();});Q('#cv-lw',p).oninput=function(){c.logoW=+this.value;Q('#cv-lwv',p).textContent=this.value;UI.refresh(true);};var lx=Q('#cv-lx',p);if(lx)lx.onclick=function(){c.logo='';redo();panel();};
   var fl=Q('#cv-fl',p);fl.oninput=function(e){var r=e.target.closest('.pj-fr');if(!r)return;var f=c.fields[+r.dataset.i];f[e.target.className==='fk'?'k':'v']=e.target.value;UI.refresh(true);};
   fl.onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;var i=+b.parentNode.dataset.i,a=c.fields;if(b.dataset.m==='x')a.splice(i,1);else{var j=i+(b.dataset.m==='up'?-1:1);if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;}redo();panel();};
   Q('#cv-add',p).onclick=function(){c.fields.push({k:'New Field',v:''});redo();panel();};Q('#cv-b',p).onclick=batchCovers;}
@@ -6172,7 +6319,7 @@ function pSecs(p){if(Q('#pj-pages .pj-b'))PJ.collect();var kinds=[['chapter','�
   function addBlock(b){var id=Q('#sc-s',p).value;if(!id){toast('একটি সেকশন বাছুন');return;}var s=PJ.secs.filter(function(x){return x.id===id;})[0];s.blocks=s.blocks||[];s.blocks.push(b);redo();toast('যোগ হয়েছে — প্রিভিউতে দেখুন');}
   Q('#sb-p',p).onclick=function(){addBlock({t:'p',html:'New paragraph…'});};Q('#sb-h',p).onclick=function(){addBlock({t:'h2',html:'New heading'});};Q('#sb-l',p).onclick=function(){addBlock({t:'ul',html:'<li>Point one</li><li>Point two</li>'});};
   Q('#sb-t',p).onclick=function(){addBlock({t:'tbl',html:'<table><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr><tr><td> </td><td> </td><td> </td></tr><tr><td> </td><td> </td><td> </td></tr></table>'});};
-  Q('#sb-i',p).onchange=function(){var f=this.files[0];if(f)fileURL(f,1400).then(function(u){addBlock({t:'fig',src:u,cap:'Fig.: caption'});}).catch(toastE);};}
+  Q('#sb-i',p).onchange=function(){var f=this.files[0];if(f)fileURL(f,1400).then(function(u){addBlock({t:'fig',src:u,cap:'Fig.: caption'});}).catch(function(e){toast(String(e&&e.message||e));});};}
 /* ---- in-preview block actions ---- */
 function blockAct(e){var b=e.target.closest('[data-act]');if(!b)return;var el=b.closest('.pj-b');if(!el)return;var act=b.dataset.act;e.preventDefault();
  if(act==='ar'||act==='ac'||act==='dr'||act==='dc'){var tb=el.querySelector('table');if(!tb)return;if(act==='ar'){var r=tb.rows[tb.rows.length-1].cloneNode(true);QA('td,th',r).forEach(function(c){c.innerHTML=' ';});tb.tBodies[0]?tb.tBodies[0].appendChild(r):tb.appendChild(r);}
@@ -6199,7 +6346,7 @@ function pOut(p){var s=PJ.stats();p.innerHTML='<div class="pj-g"><label>কা�
     PJ.secs.forEach(function(s){if(s.kind==='cover'||s.kind==='scan')return;h+='<br style="page-break-before:always">';(s.blocks||[]).forEach(function(b){if(b.t==='fig')h+='<p style="text-align:center"><img src="'+X(b.src)+'"><br><i>'+(b.cap||'')+'</i></p>';else if(b.t==='tbl'||b.t==='html')h+=b.html;else if(b.t==='ul')h+='<ul>'+b.html+'</ul>';else h+='<'+(b.t==='p'?'p':b.t)+'>'+b.html+'</'+(b.t==='p'?'p':b.t)+'>';});});
     download(new Blob(['﻿'+h+'</body></html>'],{type:'application/msword'}),'Project-'+ist()+'.doc');m('✔ Word ফাইল নামানো হয়েছে (বর্ডার/ব্যাকগ্রাউন্ড ছাড়া, শুধু কনটেন্ট)');};
   Q('#o-js',p).onclick=function(){if(Q('#pj-pages .pj-b'))PJ.collect();download(new Blob([JSON.stringify({v:1,cov:PJ.cov,st:PJ.st,secs:PJ.secs})],{type:'application/json'}),'Project-'+ist()+'.tpsproj.json');m('✔ প্রজেক্ট ফাইল সেভ হয়েছে (ছবিসহ)');};
-  Q('#o-ld',p).onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){var d=JSON.parse(t);if(!d.cov||!d.secs)throw new Error('এটি প্রজেক্ট ফাইল নয়');PJ.cov=d.cov;PJ.st=d.st;PJ.secs=d.secs;PJ.uid=Math.max(PJ.uid,d.secs.length+50);UI.refresh(true);panel();toast('প্রজেক্ট খোলা হয়েছে');}).catch(toastE);};}
+  Q('#o-ld',p).onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){var d=JSON.parse(t);if(!d.cov||!d.secs)throw new Error('এটি প্রজেক্ট ফাইল নয়');PJ.cov=d.cov;PJ.st=d.st;PJ.secs=d.secs;PJ.uid=Math.max(PJ.uid,d.secs.length+50);UI.refresh(true);panel();toast('প্রজেক্ট খোলা হয়েছে');}).catch(function(e){toast(String(e&&e.message||e));});};}
 /* ---- batch covers ---- */
 function batchCovers(){var c=PJ.cov,names=c.fields.map(function(f){return f.k;}),head=names.join(', ');
  var m=modal('<h3>👥 ক্লাসের সবার কভার</h3><p class="note">প্রথম লাইনে ঘরের নাম (কমা দিয়ে — যেটুকু বদলাবে শুধু সেটুকু রাখুন), তারপর প্রতি লাইনে একজন। বাকি ঘর কভারের মতোই থাকবে।</p><textarea id="bt" rows="9" style="width:100%;box-sizing:border-box" placeholder="'+X(head)+'">Name, Roll No.\nRahul Das, 1\nPriya Roy, 2</textarea><p><label>কাগজ<br><select id="bn"><option value="1">১ কভার = ১ A4</option><option value="2">২ কভার = ১ A4 আড়াআড়ি (A5 সাইজ, কাটার দাগসহ)</option></select></label></p><p><button class="btn" id="bg">🖨 প্রিন্ট / PDF</button></p>');
@@ -6210,7 +6357,6 @@ function batchCovers(){var c=PJ.cov,names=c.fields.map(function(f){return f.k;})
 /* ---------- registered as the second mode of the lab ---------- */
 PJ.mountStudio=function(host){UI.mount(host);};
 })();
-
 /* ===== p59d (v18): Project engine (internet search -> multi-page project) + scan/PDF -> editable exact-layout copy ===== */
 (function(){
 var PD=window.TPSDesign,PJ=window.TPSProject;
@@ -6223,7 +6369,7 @@ function wapi(lang,q){return tmo(fetch('https://'+lang+'.wikipedia.org/w/api.php
 function searchTitles(topic,lang){return wapi(lang||'en','action=query&list=search&srlimit=6&srsearch='+encodeURIComponent(topic)).then(function(d){return ((d.query||{}).search||[]).map(function(x){return x.title;});});}
 function cleanTxt(t){return String(t||'').replace(/\[\s*(\d+|[a-z]|citation needed|note \d+)\s*\]/gi,'').replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();}
 function absUrl(u){if(!u)return '';return u.indexOf('//')===0?'https:'+u:u;}
-function bigThumb(u,w){return u.replace(/\/(\d+)px-/,function(m,n){return +n<w?'/'+w+'px-':m;});}
+function bigThumb(u,w){return u.replace(/\/(\d+)px-/,function(m,n){var std=[250,330,500,960,1280],t=std.filter(function(x){return x>=w;})[0]||960;return +n<t?'/'+t+'px-':m;});}
 function parseArticle(html,title){var doc=new DOMParser().parseFromString('<div id="r">'+html+'</div>','text/html'),root=doc.getElementById('r');
   ['sup.reference','.mw-editsection','style','script','.noprint','.hatnote','.navbox','.reflist','.metadata','.sidebar','.mbox-small','.infobox','.toc','#toc','.mw-empty-elt','.shortdescription','.ambox','.sistersitebox'].forEach(function(s){[].forEach.call(root.querySelectorAll(s),function(n){n.remove();});});
   var out={title:title,lead:[],sections:[]},cur=null,tbls=0;
@@ -6233,7 +6379,7 @@ function parseArticle(html,title){var doc=new DOMParser().parseFromString('<div 
     if(tg==='H2'||tg==='H3'||tg==='H4'){cur={h:cleanTxt(el.textContent),level:tg==='H2'?2:3,blocks:[]};out.sections.push(cur);return;}
     if(tg==='P'){var t=cleanTxt(el.textContent);if(t.length>50)push({t:'p',html:t});return;}
     if(tg==='UL'||tg==='OL'){var li=[].map.call(el.children,function(l){return cleanTxt(l.textContent);}).filter(function(x){return x.length>3&&x.length<260;});if(li.length>=2&&li.length<=14)push({t:'ul',items:li});return;}
-    if(tg==='FIGURE'||(el.classList&&(el.classList.contains('thumb')||el.classList.contains('tmulti')))){var im=el.querySelector('img');if(im){var src=absUrl(im.getAttribute('src')),wd=+im.getAttribute('width')||0;if(src&&wd>=120){var cap=cleanTxt((el.querySelector('figcaption,.thumbcaption')||{}).textContent||'');push({t:'fig',src:bigThumb(src,640),cap:cap});}}return;}
+    if(tg==='FIGURE'||(el.classList&&(el.classList.contains('thumb')||el.classList.contains('tmulti')))){var im=el.querySelector('img');if(im){var src=absUrl(im.getAttribute('src')),wd=+im.getAttribute('width')||0;if(src&&wd>=120){var cap=cleanTxt((el.querySelector('figcaption,.thumbcaption')||{}).textContent||'');push({t:'fig',src:bigThumb(src,500),cap:cap});}}return;}
     if(tg==='TABLE'&&el.classList.contains('wikitable')){var rows=[].slice.call(el.rows).slice(0,16).map(function(r){return [].slice.call(r.cells).slice(0,7).map(function(c){return cleanTxt(c.textContent).slice(0,60);});});if(rows.length>=3&&rows[0].length>=2){var cp=cleanTxt((el.querySelector('caption')||{}).textContent||'');push({t:'tbl',rows:rows,cap:cp});}return;}
     if(tg==='DIV'||tg==='SECTION')walk(el);});}
   walk(root.firstElementChild&&root.firstElementChild.classList.contains('mw-parser-output')?root.firstElementChild:root);
@@ -6245,79 +6391,7 @@ function toParas(t){return t.split(/\n\s*\n/).map(function(x){return x.replace(/
 function words(s){return s.split(/\s+/).filter(Boolean).length;}
 function clip(paras,maxW){var out=[],n=0;for(var i=0;i<paras.length;i++){var w=words(paras[i]);if(n+w>maxW&&out.length){break;}out.push(paras[i]);n+=w;}return out;}
 function imgData(url){return tmo(fetch(url,{mode:'cors'}).then(function(r){if(!r.ok)throw new Error('img');return r.blob();}),15000).then(function(b){return new Promise(function(ok,no){var u=URL.createObjectURL(b),i=new Image();i.onload=function(){var k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.86));};i.onerror=function(){URL.revokeObjectURL(u);no(new Error('img'));};i.src=u;});});}
-/* ---------- engine ---------- */
-PJ.enginePanel=function(p){var c=PJ.cov;
- p.innerHTML='<p class="note">বিষয় লিখে একটি ক্লিক — ইঞ্জিন ইন্টারনেট (উইকিপিডিয়া/Wikimedia) থেকে তথ্য, ছবি ও টেবিল এনে বইয়ের ক্রমে পুরো প্রজেক্ট সাজিয়ে দেয়: কভার → সার্টিফিকেট → Acknowledgement → Index → Introduction → অধ্যায় (ছবি/টেবিলসহ) → Conclusion → Bibliography। পরে সবকিছু প্রিভিউতে এডিট করা যায়। ভাষা ইংরেজি; বাংলা শুধু অল্প (শিরোনাম ও সারসংক্ষেপ)।</p>'
-  +'<div class="pj-g"><label>প্রজেক্টের বিষয় (ইংরেজিতে)<input id="en-tp" value="'+(c.topic&&!/Project Topic/.test(c.topic)?X(c.topic):'')+'" placeholder="e.g. Solar Energy / Water Pollution / Mughal Empire"></label>'
-  +'<label>ক্লাস / কোর্স<input id="en-cl" value="'+X(PJ.field(/class|course|stream/i))+'" placeholder="Class 9 / B.A. 3rd Sem"></label>'
-  +'<label>পেজ (কভার সহ আনুমানিক)<input id="en-pg" type="number" min="8" max="40" value="14"></label>'
-  +'<label>ভাষা<br><select id="en-lg"><option value="en">ইংরেজি (শিরোনামে সামান্য বাংলা)</option><option value="en-bn">ইংরেজি + বাংলা সারসংক্ষেপ</option><option value="en0">শুধু ইংরেজি</option></select></label>'
-  +'<label>ছবি (সর্বোচ্চ)<input id="en-im" type="number" min="0" max="16" value="8"></label>'
-  +'<label>টেবিল<br><select id="en-tb"><option value="1">যেখানে পাওয়া যায় রাখুন</option><option value="0">না</option></select></label>'
-  +'<label>AI দিয়ে সহজ ভাষায় লিখুন<br><select id="en-ai"><option value="1">হ্যাঁ (সুপারিশ)</option><option value="0">না — সরাসরি তথ্য</option></select></label>'
-  +'<label>বাড়তি সার্চ শব্দ (ঐচ্ছিক)<input id="en-kw" placeholder="e.g. India, Tripura"></label></div>'
-  +'<p><button class="btn" id="en-go">🚀 প্রজেক্ট বানান</button> <label class="btn alt sm" style="display:inline-block">বিদ্যমান সেকশন মুছে নতুন করে <input type="checkbox" id="en-rp" checked style="vertical-align:middle"></label></p><div id="en-log" class="note" style="line-height:1.7"></div>'
-  +'<p class="note">⚠ তথ্য উইকিপিডিয়া (CC BY-SA) থেকে নেওয়া হয় এবং Bibliography-তে সূত্র থাকে; জমা দেওয়ার আগে তথ্য নিজে যাচাই করুন ও নিজের ভাষায় পড়ে নিন।</p>';
- Q('#en-go',p).onclick=function(){run(p);};};
-function run(p){var topic=Q('#en-tp',p).value.trim();if(!topic){toast('বিষয় লিখুন');return;}
- var log=Q('#en-log',p),btn=Q('#en-go',p),L=function(t){log.innerHTML+=t+'<br>';log.scrollTop=log.scrollHeight;};log.innerHTML='';btn.disabled=true;
- var O={topic:topic,cls:Q('#en-cl',p).value.trim(),pages:+Q('#en-pg',p).value||14,lang:Q('#en-lg',p).value,imgs:+Q('#en-im',p).value||0,tbl:Q('#en-tb',p).value==='1',ai:Q('#en-ai',p).value==='1',kw:Q('#en-kw',p).value.trim(),replace:Q('#en-rp',p).checked};
- build(O,L).then(function(){btn.disabled=false;L('✅ <b>তৈরি!</b> নিচে প্রিভিউতে দেখুন — যেকোনো লেখায় ক্লিক করে এডিট করুন; শেষে “কাগজ বাঁচান” ও আউটপুট।');PJ.UI.refresh(true);}).catch(function(e){btn.disabled=false;L('⚠ '+X(e.message||e));});}
-function build(O,L){var level=PJ.cov.level==='college'?'college/university':'school',lvl=O.cls?level+' ('+O.cls+')':level,sj=PD.subj(PJ.cov.subj).en,state={arts:[],figs:[],tbls:[]};
- L('🔎 “'+X(O.topic)+'” ইন্টারনেটে খোঁজা হচ্ছে…');
- return searchTitles(O.topic+(O.kw?' '+O.kw:'')).then(function(t){if(!t.length&&O.kw)return searchTitles(O.topic);return t;}).then(function(titles){if(!titles.length)throw new Error('কিছু পাওয়া যায়নি — অন্য শব্দে চেষ্টা করুন');L('📚 পাওয়া গেছে: '+titles.slice(0,3).map(X).join(' · '));
-   return getArticle(titles[0]).then(function(a){state.arts.push(a);L('📄 “'+X(a.title)+'” পড়া হয়েছে ('+a.sections.length+' সেকশন)');
-     var body=a.sections.filter(function(s){return !SKIP.test(s.h)&&s.blocks.some(function(b){return b.t==='p';});}),need=Math.max(3,O.pages-8);
-     if(body.length<need&&titles[1])return getArticle(titles[1]).then(function(b2){state.arts.push(b2);L('📄 অতিরিক্ত: “'+X(b2.title)+'”');return state;},function(){return state;});return state;});})
- .then(function(){return compose(O,state,lvl,sj,L);});}
-function compose(O,state,lvl,sj,L){var A=state.arts[0],tp=A.title,secs=[],id=PJ.sid;
- if(!PJ.cov.topic||/Project Topic/.test(PJ.cov.topic)||O.replace)PJ.cov.topic=O.topic.replace(/\b\w/g,function(m){return m.toUpperCase();});
- /* chapters from sections */
- var cands=[];state.arts.forEach(function(a,ai){a.sections.forEach(function(s){if(SKIP.test(s.h))return;var ps=s.blocks.filter(function(b){return b.t==='p';}).map(function(b){return b.html;});if(!ps.length)return;cands.push({h:s.h,ps:ps,figs:s.blocks.filter(function(b){return b.t==='fig';}),tbls:s.blocks.filter(function(b){return b.t==='tbl';}),lists:s.blocks.filter(function(b){return b.t==='ul';}),ai:ai,lvl:s.level});});});
- var nCh=Math.max(2,Math.min(cands.length,O.pages-7));cands=cands.filter(function(c){return c.lvl===2||c.ps.length>=2;});
- /* prefer H2 sections, keep original order, take nCh */
- var pick=cands.filter(function(c){return c.lvl===2;});if(pick.length<nCh)pick=cands;pick=pick.slice(0,nCh);
- /* lead paragraphs for the very first chapter if few sections */
- var leadP=A.lead.filter(function(x){return typeof x==='string';});if(!pick.length&&leadP.length)pick=[{h:'Overview',ps:leadP,figs:A.lead.filter(function(x){return x&&x.t==='fig';}),tbls:[],lists:[]}];
- var leadFigs=A.lead.filter(function(x){return x&&x.t==='fig';}),figBudget=O.imgs,fn=0,tn=0,done=0;
- var chain=Promise.resolve(),chap=[];
- pick.forEach(function(c,i){chain=chain.then(function(){L('✍ অধ্যায় '+(i+1)+'/'+pick.length+': '+X(c.h));
-   var paras=clip(c.ps,330),src=paras.join('\n\n'),pr=O.ai?ai('Rewrite the following text for '+lvl+' students in simple, clear English (about '+Math.max(120,Math.min(330,words(src)))+' words). Keep all facts accurate. Plain paragraphs separated by blank lines, no markdown, no bullet symbols, no headings:\n\n'+src).then(toParas).catch(function(){return null;}):Promise.resolve(null);
-   return pr.then(function(np){var blocks=[{t:'h1',html:(i+1)+'. '+X(c.h)}];(np&&np.length?np:paras).forEach(function(t){blocks.push({t:'p',html:X(t)});});
-     var li=c.lists[0];if(li){blocks.push({t:'ul',html:li.items.slice(0,8).map(function(x){return '<li>'+X(x)+'</li>';}).join('')});}
-     var figs=(c.figs.length?c.figs:(i===0?leadFigs:[])).slice(0,1),tb=O.tbl&&c.tbls[0];var ch={sec:{id:id(),kind:'chapter',title:(i+1)+'. '+c.h,newPage:1,blocks:blocks},figs:figs,tb:tb};chap.push(ch);});});});
- return chain.then(function(){ /* images */
-   var imgJobs=[];chap.forEach(function(ch){ch.figs.forEach(function(f){if(figBudget<=0)return;figBudget--;imgJobs.push(function(){return imgData(f.src).then(function(u){fn++;ch.sec.blocks.splice(2,0,{t:'fig',src:u,cap:'Fig. '+(++done)+': '+X((f.cap||ch.sec.title).slice(0,140))+' <span style="opacity:.7">(Wikimedia Commons)</span>'});}).catch(function(){});});});});
-   L('🖼 ছবি আনা হচ্ছে ('+imgJobs.length+')…');return imgJobs.reduce(function(p,j){return p.then(j);},Promise.resolve());})
- .then(function(){chap.forEach(function(ch){if(ch.tb){tn++;var rows=ch.tb.rows,hd='<tr>'+rows[0].map(function(x){return '<th>'+X(x)+'</th>';}).join('')+'</tr>';ch.sec.blocks.push({t:'h3',html:'Table '+tn+(ch.tb.cap?': '+X(ch.tb.cap.slice(0,100)):'')});ch.sec.blocks.push({t:'tbl',html:'<table>'+hd+rows.slice(1).map(function(r){return '<tr>'+r.map(function(x){return '<td>'+X(x)+'</td>';}).join('')+'</tr>';}).join('')+'</table>'});}});
-   L('📝 Introduction / Objectives / Conclusion…');
-   var leadSrc=clip(leadP,230).join('\n\n'),bn=O.lang==='en-bn';
-   var pI=O.ai?ai('Write an introduction (about 170 words) for a '+sj+' project on "'+O.topic+'" for '+lvl+' students. Simple English, 2 paragraphs, no markdown. Use these facts:\n\n'+leadSrc).then(toParas).catch(function(){return null;}):Promise.resolve(null);
-   var pO=O.ai?ai('Write 5 short learning objectives (one line each, starting with "To") for a '+sj+' project on "'+O.topic+'". One per line, no numbering, no markdown.').then(function(t){return t.split(/\n/).map(function(x){return x.replace(/^[\s\-•\d.)]+/,'').trim();}).filter(function(x){return x.length>8;}).slice(0,6);}).catch(function(){return null;}):Promise.resolve(null);
-   var pC=O.ai?ai('Write a conclusion (about 140 words, 2 short paragraphs) for a '+sj+' project on "'+O.topic+'" for '+lvl+' students, simple English, no markdown. Context:\n\n'+leadSrc).then(toParas).catch(function(){return null;}):Promise.resolve(null);
-   var pB=bn&&O.ai?ai('এই বিষয়ে একটি ১০০ শব্দের সহজ বাংলা সারসংক্ষেপ লিখুন (স্কুল/কলেজ ছাত্রের জন্য), মার্কডাউন ছাড়া: '+O.topic+'. তথ্য: '+leadSrc.slice(0,900)).then(function(t){return t.trim();}).catch(function(){return null;}):Promise.resolve(null);
-   return Promise.all([pI,pO,pC,pB]);})
- .then(function(r){var intro=r[0],obj=r[1],conc=r[2],bnSum=r[3],bn=O.lang==='en-bn',zero=O.lang==='en0';
-   var introParas=(intro&&intro.length?intro:clip(leadP,170).map(function(t){return t;})).map(function(t){return {t:'p',html:X(t)};});
-   if(!introParas.length)introParas=[{t:'p',html:X(O.topic)+' is an important topic of '+X(sj)+'. This project presents its main ideas, features and importance in a simple and organised way.'}];
-   var objL=(obj&&obj.length>=3?obj:['To understand the basic concept of '+O.topic,'To study its main features and importance','To collect reliable information from books and trusted websites','To present the findings in an organised manner','To develop research and presentation skills']);
-   var sIntro={id:id(),kind:'chapter',title:'Introduction',newPage:1,blocks:[{t:'h1',html:'Introduction'+(zero?'':(bn?' <small style="font-size:60%;font-weight:400">(ভূমিকা)</small>':''))}].concat(introParas)};
-   if(bnSum)sIntro.blocks.push({t:'p',html:'<span style="display:block;border-left:4px solid '+PJ.colors().c2+';padding:6px 12px;background:'+PJ.colors().c2+'1a"><b>সারসংক্ষেপ:</b> '+X(bnSum)+'</span>'});
-   var sObj={id:id(),kind:'chapter',title:'Objectives of the Study',newPage:0,blocks:[{t:'h2',html:'Objectives of the Study'},{t:'ul',html:objL.map(function(x){return '<li>'+X(x)+'</li>';}).join('')}]};
-   var concParas=(conc&&conc.length?conc:['From the above study it is clear that '+O.topic+' plays an important role in '+sj+' and in our daily life. Understanding its basic ideas helps us appreciate its value and apply it wisely.','This project has helped me to learn how to collect information, organise it and present it clearly. I hope the work will be useful for readers and I shall continue to learn more about this topic.']).map(function(t){return {t:'p',html:X(t)};});
-   var sConc={id:id(),kind:'chapter',title:'Conclusion',newPage:1,blocks:[{t:'h1',html:'Conclusion'+(zero?'':' <small style="font-size:60%;font-weight:400">(উপসংহার)</small>')}].concat(concParas)};
-   var today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),bib=[];
-   state.arts.forEach(function(a){bib.push('<li>'+X(a.title)+'. <i>Wikipedia, The Free Encyclopedia</i>. https://en.wikipedia.org/wiki/'+encodeURIComponent(a.title.replace(/ /g,'_'))+' (accessed '+today+').</li>');(a.ext||[]).forEach(function(u){bib.push('<li>'+X(u)+' (accessed '+today+').</li>');});});
-   bib.push('<li>Images: Wikimedia Commons contributors (individual credits available on each file page). Text adapted from Wikipedia under the CC BY-SA licence.</li>');
-   var sBib={id:id(),kind:'biblio',title:'Bibliography',newPage:1,blocks:[{t:'h1',html:'Bibliography / Webliography'},{t:'ul',html:bib.join('')}]};
-   var cert=PJ.secs.filter(function(s){return s.kind==='cert';})[0]||{id:id(),kind:'cert',title:'Certificate',newPage:1,blocks:[]},ack=PJ.secs.filter(function(s){return s.kind==='ack';})[0]||{id:id(),kind:'ack',title:'Acknowledgement',newPage:1,blocks:[]},idx=PJ.secs.filter(function(s){return s.kind==='index';})[0]||{id:id(),kind:'index',title:'Index / Contents',newPage:1,blocks:[]};
-   cert.blocks=[];ack.blocks=[];cert.auto=ack.auto=true;if(!zero&&bn){ack.title='Acknowledgement';}
-   var cover=PJ.secs.filter(function(s){return s.kind==='cover';})[0]||{id:id(),kind:'cover',title:'Cover Page'};
-   var mid=[];if(PJ.cov.level==='college'){mid.push({id:id(),kind:'chapter',title:'Methodology',newPage:0,blocks:[{t:'h2',html:'Methodology'},{t:'p',html:'This study is based on secondary data collected from encyclopaedic sources, books and reliable websites. The information was read, compared, summarised and arranged under suitable headings, and relevant pictures and tables were included for clarity.'}]});}
-   var chapSecs=chap.map(function(c){return c.sec;});
-   PJ.secs=[cover,cert,ack,idx,sIntro,sObj].concat(mid,chapSecs,[sConc,sBib],PJ.secs.filter(function(s){return s.kind==='scan';}));
-   L('📐 পেজ সাজানো হচ্ছে…');PJ.build();var n=PJ.pages.length;if(n>O.pages+1){var f=PJ.fitToPages();L('📉 কাগজ বাঁচানো: '+f.before+' → '+f.after+' পেজ');}
-   L('📘 মোট '+PJ.pages.length+' পেজ।');});}
+PJ.lib={wapi:wapi,searchTitles:searchTitles,getArticle:getArticle,tmo:tmo,X:X,toParas:toParas,words:words,clip:clip,cleanTxt:cleanTxt,loadLib:function(k){return lib(k);},CDN:function(){return CDN;}};
 /* ---------- scan / PDF -> editable exact-layout copy ---------- */
 var CDN={pdf:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',pdfw:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',tess:'https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js'},LD={};
 function lib(k){if(LD[k])return LD[k];return LD[k]=new Promise(function(ok,no){var s=document.createElement('script');s.src=CDN[k];s.onload=function(){ok();};s.onerror=function(){delete LD[k];no(new Error('লাইব্রেরি নামানো যায়নি (ইন্টারনেট দরকার): '+k));};document.head.appendChild(s);});}
@@ -6359,7 +6433,240 @@ PJ.importPanel=function(p){p.innerHTML='<p class="note">স্ক্যান �
 /* edits of scanned text boxes are saved from the DOM */
 var oc=PJ.collect;PJ.collect=function(){oc();[].forEach.call(document.querySelectorAll('#pj-pages .pj-page[data-kind="scan"]'),function(pg){var s=PJ.secs.filter(function(x){return x.id===pg.dataset.s;})[0];if(!s)return;[].forEach.call(pg.querySelectorAll('.pj-sb'),function(e){var b=s.boxes[+e.dataset.bi];if(b)b.t=e.innerText.replace(/\n+$/,'');});});};
 })();
-
+/* ===== p59e (v19): Research engine — plan → research (NCERT/gov/study sites via worker, Wikipedia, pasted links, uploaded PDFs) → write (grounded, bullets/tables/experiments) → images (Google/Bing/Commons/Openverse) → proofread + fact-check ===== */
+(function(){
+var PD=window.TPSDesign,PJ=window.TPSProject,LB=PJ.lib;
+function Q(s,r){return (r||document).querySelector(s);}
+var X=LB.X,tmo=LB.tmo,words=LB.words;
+var DEF='https://trishna-research.deltatanmoy.workers.dev';
+function wurl(){try{return (localStorage.getItem('tps_pj_worker')||DEF).replace(/\/+$/,'');}catch(e){return DEF;}}
+var WK={ok:false,ai:false,google:false,checked:false};
+function token(){return sb.auth.getSession().then(function(r){return r.data&&r.data.session&&r.data.session.access_token;});}
+function wcall(path,opt,ms){return token().then(function(t){opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+t},opt.headers||{});return tmo(fetch(wurl()+path,opt),ms||30000,'ওয়ার্কার সাড়া দিচ্ছে না');});}
+function wjson(path,opt,ms){return wcall(path,opt,ms).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;});});}
+function ping(){return tmo(fetch(wurl()+'/ping'),7000).then(function(r){return r.json();}).then(function(j){WK.ok=!!j.ok;WK.ai=!!j.ai;WK.google=!!j.google;WK.checked=true;return WK;},function(){WK.ok=WK.ai=WK.google=false;WK.checked=true;return WK;});}
+/* ---------------- AI ---------------- */
+var SYS='You are a careful Indian school and college subject teacher and textbook writer (NCERT / CBSE / State Board / University level). You write accurate, simple, well-organised study material. You never invent facts, numbers, dates, names, formulas or quotations. If unsure, you leave it out.';
+function polli(system,prompt){var body=JSON.stringify({messages:[{role:'system',content:system},{role:'user',content:prompt}],model:'openai',seed:Math.floor(Math.random()*1e6)});
+  return tmo(fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:body}).then(function(r){if(!r.ok)throw new Error('AI '+r.status);return r.text();}),60000,'AI সময়')
+   .catch(function(){var p=(system+'\n\n'+prompt).slice(0,6500);return tmo(fetch('https://text.pollinations.ai/'+encodeURIComponent(p)+'?model=openai').then(function(r){if(!r.ok)throw new Error('AI '+r.status);return r.text();}),60000,'AI সময়');});}
+function aiOnce(system,prompt,mt){if(WK.ok&&WK.ai)return wjson('/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:system,prompt:prompt,max_tokens:mt||1800,temperature:.35})},90000).then(function(j){return j.text;});return polli(system,prompt);}
+function AI(prompt,mt,system){var n=0;function go(){return aiOnce(system||SYS,prompt,mt).then(function(t){t=String(t||'').replace(/^\s*```[a-z]*|```\s*$/g,'').trim();if(t.length<25||/^(rate limit|error|too many)/i.test(t))throw new Error('AI খালি');return t;}).catch(function(e){if(++n<2)return new Promise(function(ok){setTimeout(ok,2500);}).then(go);throw e;});}return go();}
+/* ---------------- tagged text <-> blocks ---------------- */
+var TAGS={P:'p',H:'h',B:'b',N:'n',TABLE:'tbl',R:'r',QF:'qf',DYK:'dyk',FIG:'fig',AIM:'aim',REQ:'req',PREC:'prec',ERR:'err',CONC:'conc',RES:'res',THEORY:'th',KW:'kw',GL:'gl',CH:'ch',EXP:'exp'};
+function clean(s){return String(s||'').replace(/\*\*|__|`/g,'').replace(/^[\s#>*•\-–]+/,'').replace(/\s+/g,' ').trim();}
+function parseTagged(t){var out=[],last=null,tb=null;String(t||'').split(/\r?\n/).forEach(function(line){line=line.replace(/\s+$/,'');if(!line.trim()){return;}
+  var m=line.match(/^\s*[*#\-•]*\s*\**\s*(P|H|B|N|TABLE|R|QF|DYK|FIG|AIM|REQ|PREC|ERR|CONC|RES|THEORY|KW|GL|CH|EXP)\s*\**\s*[:：]\s*\**\s*(.*)$/i);
+  if(m){var k=TAGS[m[1].toUpperCase()],v=clean(m[2]);if(k==='r'){if(!tb){tb={t:'tbl',cap:'',rows:[]};out.push(tb);}tb.rows.push(v.split('|').map(function(c){return clean(c);}));last=null;return;}
+    if(k==='tbl'){tb={t:'tbl',cap:v,rows:[]};out.push(tb);last=null;return;}tb=null;if(!v)return;last={t:k,x:v};out.push(last);return;}
+  if(/^\s*\|.*\|\s*$/.test(line)&&tb){if(!/^[\s|:\-]+$/.test(line))tb.rows.push(line.replace(/^\s*\||\|\s*$/g,'').split('|').map(clean));return;}
+  var u=clean(line);if(last&&(last.t==='p'||last.t==='th')&&u)last.x+=' '+u;else if(u&&/^\s*[-•*]\s+/.test(line)){last={t:'b',x:u};out.push(last);}else if(u&&!last&&u.length>30){last={t:'p',x:u};out.push(last);}});
+  out.forEach(function(b){if(b.t==='tbl'){var w=Math.max.apply(null,b.rows.map(function(r){return r.length;}).concat([0]));b.rows=b.rows.filter(function(r){return r.some(function(c){return c;});}).map(function(r){while(r.length<w)r.push('');return r.slice(0,6);});}});
+  return out.filter(function(b){return b.t!=='tbl'||(b.rows.length>=2&&b.rows[0].length>=2);});}
+function toTagged(blocks){var s=[];blocks.forEach(function(b){if(b.t==='tbl'){s.push('TABLE: '+(b.cap||'Table'));b.rows.forEach(function(r){s.push('R: '+r.join(' | '));});}else if(b.t!=='fig')s.push(b.t.toUpperCase()+': '+b.x);});return s.join('\n');}
+/* ---------------- local proofreading (works without AI) ---------------- */
+var MISS={recieve:'receive',recieved:'received',occured:'occurred',seperate:'separate',enviroment:'environment',definately:'definitely',adress:'address',wich:'which',teh:'the',becuase:'because',knowlege:'knowledge',goverment:'government',untill:'until',begining:'beginning',beleive:'believe',sucessful:'successful',accomodate:'accommodate',tommorow:'tomorrow',tommorrow:'tomorrow',necesary:'necessary',neccessary:'necessary',usefull:'useful',importent:'important',experiement:'experiment',temprature:'temperature',electricty:'electricity',elecricity:'electricity',pollutoin:'pollution',diffrent:'different',developement:'development',agricultue:'agriculture',scince:'science',equiptment:'equipment',occurence:'occurrence',thier:'their',alot:'a lot',wether:'whether',aswell:'as well'};
+var AN_VOW=/^(user|use|used|useful|usual|usually|uni|unit|united|union|unique|uniform|universe|universal|university|one|once|euro|eu|ufo)/i,A_CON=/^(hour|honest|honou?r|heir|mba|sms|x-ray|fm|mri|ngo|html|sc|st|lcd|led|mp)/i;
+function proof(t){var n=0,s=String(t);function R(re,f){s=s.replace(re,function(){var m=arguments[0],r,a=arguments;if(typeof f==='function')r=f.apply(null,a);else r=f.replace(/\$(\d)/g,function(x,d){return a[+d]===undefined?'':a[+d];});if(r!==m)n++;return r;});}
+  R(/[ \t]{2,}/g,' ');R(/\s+([,;:!?])/g,'$1');R(/\.{2}(?!\.)/g,'.');R(/,{2,}/g,',');R(/([,;])(?=[A-Za-z])/g,'$1 ');R(/\b([a-z]{3,})\.(?=[A-Z][a-z])/g,'$1. ');
+  R(/\b(\w+)\s+\1\b/gi,function(m,w){return /^(had|that|is|can)$/i.test(w)||/^\d/.test(w)?m:w;});
+  R(/\b[A-Za-z]+\b/g,function(w){var k=w.toLowerCase();return MISS[k]?(w[0]===w[0].toUpperCase()?MISS[k][0].toUpperCase()+MISS[k].slice(1):MISS[k]):w;});
+  R(/\bi\b(?=[ ']|$)/g,'I');R(/\b[Aa] (?=[aeiou]\w)(\w+)/g,function(m,w){return AN_VOW.test(w)?m:m[0]+'n '+w;});R(/\b([Aa])n (?=[bcdfgjklmnpqrstvwxyz]\w)(\w+)/g,function(m,a,w){return A_CON.test(w)||/^[A-Z]{2,}$/.test(w)?m:a+' '+w;});
+  R(/(\d)(km|kg|cm|mm|ml|kW|kWh|MW|GW|mg)\b/g,'$1 $2');R(/(^|[.!?]\s+)([a-z])/g,function(m,a,b){return a+b.toUpperCase();});
+  return {t:s.trim(),n:n};}
+/* ---------------- text → passages ---------------- */
+var STOP={};'the a an and or of to in on for with is are was were be been it its this that these those as at by from into about than then them they their there which who whom what when where why how can could may might should would will also such not no yes you your we our i he she his her has have had do does did if so but more most other some any all each both one two very much many over under between during after before while through using used use'.split(' ').forEach(function(w){STOP[w]=1;});
+function toks(s){return String(s).toLowerCase().replace(/[^a-z0-9ঀ-৿ ]+/g,' ').split(/\s+/).filter(function(w){return w.length>2&&!STOP[w];});}
+function chunk(text,src,h,out){var sents=String(text).replace(/\s+/g,' ').split(/(?<=[.!?])\s+(?=[A-Z0-9“"])/),cur=[],n=0;function flush(){if(cur.length&&n>=18)out.push({text:cur.join(' '),src:src,h:h||'',tk:toks(cur.join(' '))});cur=[];n=0;}
+  sents.forEach(function(s){var w=words(s);if(w<4)return;cur.push(s);n+=w;if(n>=100)flush();});flush();}
+function pdfText(buf,qt,maxP){return LB.loadLib('pdf').then(function(){pdfjsLib.GlobalWorkerOptions.workerSrc=LB.CDN().pdfw;return pdfjsLib.getDocument({data:buf}).promise;}).then(function(doc){var pn=Math.min(doc.numPages,80),pages=[],c=Promise.resolve(),i;
+  for(i=1;i<=pn;i++)(function(i){c=c.then(function(){return doc.getPage(i).then(function(pg){return pg.getTextContent();}).then(function(tc){var s='',ly=null;tc.items.forEach(function(t){if(!t.str)return;var y=t.transform[5];if(ly!=null&&Math.abs(y-ly)>4)s+=' ';s+=t.str+' ';ly=y;});pages.push({n:i,t:s.replace(/\s+/g,' ').trim()});});});})(i);
+  return c.then(function(){var sc=pages.map(function(p){var tk=toks(p.t),h=0;tk.forEach(function(w){if(qt[w])h++;});return {p:p,sc:h/Math.sqrt(tk.length+50)};});sc.sort(function(a,b){return b.sc-a.sc;});var keep=sc.slice(0,maxP||12).filter(function(x){return x.sc>0;}).map(function(x){return x.p;});keep.sort(function(a,b){return a.n-b.n;});return {pages:keep,total:doc.numPages};});});}
+/* ---------------- research ---------------- */
+var SITES=[['ncert.nic.in','NCERT'],['education.gov.in','শিক্ষা মন্ত্রক (e-content)'],['vedantu.com','Vedantu'],['magnetbrains.com','MagnetBrains'],['studifysuccess.com','Studify'],['egyankosh.ac.in','eGyanKosh (IGNOU)'],['swayam.gov.in','SWAYAM'],['ndl.gov.in','NDL'],['studocu.com','StuDocu'],['epgp.inflibnet.ac.in','ePG Pathshala'],['onos.gov.in','ONOS'],['bharatskills.gov.in','Bharat Skills'],['india.gov.in','India.gov.in e-books']];
+function relScore(tk,qt,idf){var s=0,i;for(i=0;i<tk.length;i++){var w=tk[i];if(qt[w])s+=idf[w]||1;}return s/Math.sqrt(tk.length+30);}
+function buildIdf(P){var df={},idf={};P.forEach(function(p){var seen={};p.tk.forEach(function(w){if(!seen[w]){seen[w]=1;df[w]=(df[w]||0)+1;}});});var N=P.length+1;Object.keys(df).forEach(function(w){idf[w]=Math.log(1+N/df[w]);});return idf;}
+function pick(P,query,k,perSrc){var qt={};toks(query).forEach(function(w){qt[w]=1;});var idf=buildIdf(P),sc=P.map(function(p){var s=relScore(p.tk,qt,idf);if(p.src&&p.src.gov)s*=1.3;if(p.h&&toks(p.h).some(function(w){return qt[w];}))s*=1.2;return {p:p,s:s};});sc.sort(function(a,b){return b.s-a.s;});var out=[],cnt={},seen={};
+  sc.forEach(function(x){if(out.length>=k||x.s<=0)return;var key=x.p.text.slice(0,60);if(seen[key])return;var id=x.p.src.id;if((cnt[id]||0)>=(perSrc||3))return;cnt[id]=(cnt[id]||0)+1;seen[key]=1;out.push(x.p);});return out;}
+function gather(O,plan,L,S){var P=S.passages,srcs=S.srcs,assets=S.assets,topicQ=O.topic+' '+(plan.kw||[]).join(' ');
+  function addSrc(name,url,gov,kind){var s={id:srcs.length+1,name:name,url:url||'',gov:!!gov,kind:kind||'web'};srcs.push(s);return s;}
+  var tasks=[];
+  /* Wikipedia */
+  tasks.push(function(){L('📚 উইকিপিডিয়া খোঁজা হচ্ছে…');return LB.searchTitles(O.topic+(O.kw?' '+O.kw:'')).then(function(t){if(!t.length)return;var tt=t.slice(0,2),c=Promise.resolve();tt.forEach(function(title,i){c=c.then(function(){return LB.getArticle(title).then(function(a){var s=addSrc(a.title+' — Wikipedia, The Free Encyclopedia','https://en.wikipedia.org/wiki/'+encodeURIComponent(a.title.replace(/ /g,'_')),false,'wiki');
+      a.lead.forEach(function(x){if(typeof x==='string')chunk(x,s,'Overview',P);else if(x&&x.t==='fig')assets.figs.push({src:x.src,cap:x.cap,via:'Wikimedia Commons',kw:x.cap});});
+      a.sections.forEach(function(sec){sec.blocks.forEach(function(b){if(b.t==='p')chunk(b.html,s,sec.h,P);else if(b.t==='fig')assets.figs.push({src:b.src,cap:b.cap,via:'Wikimedia Commons',kw:sec.h+' '+b.cap});else if(b.t==='tbl')assets.tbls.push({rows:b.rows,cap:b.cap||sec.h,src:s,kw:sec.h+' '+b.cap});else if(b.t==='ul')assets.lists.push({items:b.items,h:sec.h,src:s});});});L('📄 “'+X(a.title)+'” পড়া হয়েছে');},function(){});});});return c;},function(){L('⚠ উইকিপিডিয়া পাওয়া গেল না');});});
+  /* worker: NCERT & others */
+  if(WK.ok&&O.sites.length){tasks.push(function(){var sites=SITES.map(function(x){return x[0];}).filter(function(d){return O.sites.indexOf(d)>=0;}),q1=O.topic+(O.cls?' '+O.cls:'')+(O.chap?' '+O.chap:'')+' '+PD.subj(PJ.cov.subj).en,q2=O.topic+' '+(plan.kw||[]).slice(0,3).join(' ');
+    L('🇮🇳 NCERT ও শিক্ষা-সাইটে খোঁজা হচ্ছে ('+sites.length+' সাইট)…');var b1=sites.slice(0,5),b2=sites.slice(5,10),res=[];
+    function run(sx,q){return wjson('/search?q='+encodeURIComponent(q)+'&sites='+encodeURIComponent(sx.join(',')),{},40000).then(function(j){res=res.concat(j.results||[]);},function(e){L('⚠ সার্চ: '+X(e.message));});}
+    return run(b1,q1).then(function(){return b2.length?run(b2,q1):0;}).then(function(){return (res.length<3&&b1.length)?run(b1,q2):0;}).then(function(){var seen={},list=res.filter(function(x){return !seen[x.url]&&(seen[x.url]=1);});list.sort(function(a,b){return (/ncert/.test(b.url)?1:0)-(/ncert/.test(a.url)?1:0);});list=list.slice(0,O.maxSrc);L('🔗 '+list.length+'টি পাতা/ফাইল পাওয়া গেছে');var c=Promise.resolve();
+      list.forEach(function(r){c=c.then(function(){return readUrl(r.url,r.title,O,plan,P,addSrc,assets,L);});});return c;});});}
+  /* pasted links */
+  O.links.forEach(function(u){tasks.push(function(){return readUrl(u,'',O,plan,P,addSrc,assets,L);});});
+  /* uploaded files */
+  O.files.forEach(function(f){tasks.push(function(){L('📎 '+X(f.name)+' পড়া হচ্ছে…');var qt={};toks(topicQ).forEach(function(w){qt[w]=1;});return f.arrayBuffer().then(function(buf){return pdfText(buf,qt,14);}).then(function(r){var s=addSrc(f.name+' (provided reference)','',true,'file');r.pages.forEach(function(p){chunk(p.t,s,'p.'+p.n,P);});L('📎 '+X(f.name)+': '+r.pages.length+' প্রাসঙ্গিক পেজ');},function(e){L('⚠ '+X(f.name)+': '+X(e.message));});});});
+  return tasks.reduce(function(p,t){return p.then(t);},Promise.resolve());}
+function readUrl(u,title,O,plan,P,addSrc,assets,L){var isPdf=/\.pdf(\?|#|$)/i.test(u);
+  if(!WK.ok){L('⚠ ওয়ার্কার ছাড়া লিংক পড়া যায় না: '+X(u.slice(0,60)));return Promise.resolve();}
+  if(isPdf){L('📕 PDF: '+X(u.slice(0,70)));var qt={};toks(O.topic+' '+(plan.kw||[]).join(' ')+' '+(O.chap||'')).forEach(function(w){qt[w]=1;});
+    return wcall('/pdf?url='+encodeURIComponent(u),{},60000).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();}).then(function(b){return pdfText(b,qt,12);}).then(function(r){var s=addSrc((title||u.split('/').pop())+' (PDF)',u,/ncert|gov\.in|ac\.in/.test(u),'pdf');r.pages.forEach(function(p){chunk(p.t,s,'p.'+p.n,P);});L('✓ '+r.pages.length+' প্রাসঙ্গিক পেজ নেওয়া হলো');},function(e){L('⚠ PDF পড়া গেল না: '+X(e.message));});}
+  return wjson('/page?url='+encodeURIComponent(u),{},45000).then(function(j){var s=addSrc((j.title||title||u)+'',u,/ncert|gov\.in|ac\.in|nic\.in/.test(u),'web'),h='',n=0;j.blocks.forEach(function(b){if(b.t==='h')h=b.x;else if(b.t==='p'){chunk(b.x,s,h,P);n++;}else if(b.t==='tbl')assets.tbls.push({rows:b.rows,cap:h,src:s,kw:h});else if(b.t==='img'&&b.w>=240)assets.figs.push({src:b.src,cap:b.alt,via:(function(){try{return new URL(u).hostname;}catch(e){return 'web';}})(),kw:h+' '+b.alt,proxy:1});});L('✓ '+X((j.title||u).slice(0,60))+' ('+n+' অনুচ্ছেদ)');},function(e){L('⚠ '+X(u.slice(0,50))+': '+X(e.message));});}
+/* ---------------- plan ---------------- */
+var TYPES={theory:{n:'তথ্যভিত্তিক প্রজেক্ট (Theory)',ch:['Introduction and Background','Basic Concepts and Definitions','Types and Classification','How It Works / Process','Uses and Applications','Advantages and Limitations','Present Scenario in India','Future Scope']},
+ exp:{n:'বিজ্ঞান পরীক্ষা / Activity-ভিত্তিক',ch:['Introduction and Background','Scientific Principle','Types and Properties','Applications in Daily Life','Importance and Safety']},
+ survey:{n:'সার্ভে / ফিল্ড স্টাডি',ch:['Introduction and Background','Objectives and Scope','Methodology of Survey','Data Collected (Tables)','Analysis and Findings','Suggestions']},
+ model:{n:'মডেল / ওয়ার্কিং-মডেল',ch:['Introduction and Background','Principle Behind the Model','Materials and Construction','Working of the Model','Applications and Advantages']},
+ bio:{n:'ব্যক্তি / ঘটনা / ইতিহাস',ch:['Background and Early Life / Origin','Major Events and Contributions','Impact on Society','Legacy and Relevance Today','Important Dates (Timeline)']},
+ case:{n:'কেস স্টাডি',ch:['Introduction and Context','Problem Statement','Analysis','Findings','Recommendations']}};
+function planFallback(O,sj){var T=TYPES[O.type]||TYPES.theory,ch=T.ch.slice(0,O.nCh).map(function(t){return {t:t,b:t+' of '+O.topic,fig:O.topic+' '+t.split(' ')[0]};});while(ch.length<O.nCh)ch.push({t:'Additional Information',b:'More about '+O.topic,fig:O.topic});return {ch:ch,exp:O.type==='exp'||/science|physics|chemistry|biology|evs/.test(PJ.cov.subj)&&O.exp?[{t:'Simple activity on '+O.topic,a:'To observe and understand an idea of '+O.topic}]:[],kw:[O.topic],gl:[]};}
+function planAI(O,sj,lvl,L){var ncert=O.cls||O.chap?' Textbook context: '+[O.cls,O.chap].filter(Boolean).join(', ')+'.':'';
+  var p='Plan a '+O.pages+'-page '+sj+' project file on "'+O.topic+'" for '+lvl+' students.'+ncert+' Project type: '+(TYPES[O.type]||TYPES.theory).n+'.'+(O.kw?' Focus on: '+O.kw+'.':'')+'\nFollow the order of a good textbook / project file: background → concepts → principle/working → types → uses → pros/cons → India/local context → future. Chapter titles must be specific to the topic (max 7 words).\nOutput ONLY these lines:\n'+'CH: chapter title | one-line brief of what to cover | 3-5 word photo search phrase\n(exactly '+O.nCh+' CH lines)\n'+(O.exp?'EXP: practical/activity title | aim in one sentence\n(1 line only if a safe simple experiment or activity is relevant to the topic, otherwise omit)\n':'')+'KW: 6 important search keywords, comma separated\nGL: 6 key technical terms, comma separated';
+  return AI(p,900).then(function(t){var ch=[],exp=[],kw=[],gl=[];t.split(/\r?\n/).forEach(function(l){var m=l.match(/^\s*[*\-•\d.)]*\s*\**(CH|EXP|KW|GL)\**\s*[:：]\s*(.*)$/i);if(!m)return;var k=m[1].toUpperCase(),v=clean(m[2]);if(k==='CH'){var a=v.split('|').map(clean);if(a[0])ch.push({t:a[0].replace(/^\d+[.)]\s*/,''),b:a[1]||a[0],fig:a[2]||O.topic});}else if(k==='EXP'){var e=v.split('|').map(clean);if(e[0])exp.push({t:e[0],a:e[1]||''});}else if(k==='KW')kw=v.split(',').map(clean).filter(Boolean);else gl=v.split(',').map(clean).filter(Boolean);});
+    if(ch.length<3)throw new Error('plan');return {ch:ch.slice(0,O.nCh),exp:exp.slice(0,O.type==='exp'?2:1),kw:kw.slice(0,8),gl:gl.slice(0,8)};});}
+/* ---------------- images ---------------- */
+function blobData(b){return new Promise(function(ok,no){var u=URL.createObjectURL(b),i=new Image();i.onload=function(){if(Math.min(i.width,i.height)<220||i.width*i.height<90000){URL.revokeObjectURL(u);return no(new Error('small'));}var k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok({data:c.toDataURL('image/jpeg',.86),w:i.width,h:i.height});};i.onerror=function(){URL.revokeObjectURL(u);no(new Error('img'));};i.src=u;});}
+function fetchImg(url,proxy){if(proxy&&WK.ok)return wcall('/img?url='+encodeURIComponent(url),{},25000).then(function(r){if(!r.ok)throw new Error('img');return r.blob();}).then(blobData);return tmo(fetch(url,{mode:'cors'}).then(function(r){if(!r.ok)throw new Error('img');return r.blob();}),20000).then(blobData);}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return 'web';}}
+function sFromWorker(q){return wjson('/images?n=8&q='+encodeURIComponent(q),{},30000).then(function(j){return (j.images||[]).map(function(x){return {url:x.url,thumb:x.thumb,title:x.title,via:host(x.source||x.url),proxy:1};});});}
+function sFromCommons(q){return tmo(fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=960&format=json&origin=*').then(function(r){return r.json();}),20000).then(function(d){var pg=d.query&&d.query.pages?Object.keys(d.query.pages).map(function(k){return d.query.pages[k];}):[];pg.sort(function(a,b){return (a.index||0)-(b.index||0);});return pg.map(function(p){var i=(p.imageinfo||[])[0];return i&&/jpeg|png/.test(i.mime||'')&&i.width>=500?{url:i.thumburl||i.url,title:(p.title||'').replace(/^File:/,'').replace(/\.\w+$/,''),via:'Wikimedia Commons'}:null;}).filter(Boolean);});}
+function sFromOpenverse(q){return tmo(fetch('https://api.openverse.org/v1/images/?page_size=8&license_type=all-cc&q='+encodeURIComponent(q)).then(function(r){return r.json();}),20000).then(function(d){return (d.results||[]).map(function(x){return {url:x.thumbnail||x.url,title:x.title||'',via:(x.source||'Openverse')+' (CC)'};});});}
+function findImage(phrase,topic,O,used){var q=phrase,srcs=[];if(WK.ok&&O.imgSrc!=='open')srcs.push(function(){return sFromWorker(q+(phrase.toLowerCase().indexOf(topic.toLowerCase().split(' ')[0])<0?' '+topic:''));});srcs.push(function(){return sFromCommons(q);});srcs.push(function(){return sFromOpenverse(q);});
+  var i=0;function next(){if(i>=srcs.length)return Promise.resolve(null);return srcs[i++]().then(function(c){c=c.filter(function(x){return !used[x.url];});var j=0;function tryc(){if(j>=Math.min(c.length,4))return next();var x=c[j++];return fetchImg(x.url,x.proxy).then(function(d){used[x.url]=1;return {data:d.data,via:x.via,title:x.title};},tryc);}return tryc();},next);}
+  return next();}
+/* ---------------- block building ---------------- */
+function col(){return PJ.colors();}
+function box(title,inner,c){var cc=col();c=c||cc.c1;return '<div style="border-left:5px solid '+c+';background:'+c+'14;padding:8px 14px;border-radius:6px;margin:4px 0">'+(title?'<b style="color:'+c+'">'+title+'</b> ':'')+inner+'</div>';}
+function tblHtml(rows,blank){var hd='<tr>'+rows[0].map(function(x){return '<th>'+X(x)+'</th>';}).join('')+'</tr>';return '<table>'+hd+rows.slice(1).map(function(r){return '<tr>'+r.map(function(x){return '<td>'+(x?X(x):(blank?'&nbsp;':''))+'</td>';}).join('')+'</tr>';}).join('')+'</table>';}
+function toBlocks(tg,ctx){var out=[],ul=null,ol=null,qf=[],tn=ctx.tn;
+  function fl(){if(ul){out.push({t:'ul',html:ul.map(function(x){return '<li>'+X(x)+'</li>';}).join('')});ul=null;}if(ol){out.push({t:'ol',html:ol.map(function(x){return '<li>'+X(x)+'</li>';}).join('')});ol=null;}}
+  tg.forEach(function(b){if(b.t==='b'||b.t==='req'||b.t==='prec'||b.t==='err'){if(ol)fl();(ul=ul||[]).push(b.x);return;}if(b.t==='n'){if(ul)fl();(ol=ol||[]).push(b.x);return;}fl();
+    if(b.t==='p'||b.t==='th'||b.t==='res'||b.t==='conc'||b.t==='aim')out.push({t:'p',html:X(b.x)});else if(b.t==='h')out.push({t:'h2',html:X(b.x)});
+    else if(b.t==='qf')qf.push(b.x);else if(b.t==='dyk')out.push({t:'html',html:box('💡 Did you know?',X(b.x),col().c2)});
+    else if(b.t==='tbl'){ctx.tn++;out.push({t:'h3',html:'Table '+ctx.tn+(b.cap?': '+X(b.cap.slice(0,110)):'')});out.push({t:'tbl',html:tblHtml(b.rows,ctx.blank)});}});fl();
+  if(qf.length)out.splice(Math.min(out.length,ctx.qfAt==null?out.length:ctx.qfAt),0,{t:'html',html:box('⭐ Quick Facts','<ul style="margin:4px 0 0 18px;padding:0">'+qf.slice(0,4).map(function(x){return '<li>'+X(x)+'</li>';}).join('')+'</ul>')});return out;}
+/* ---------------- chapter writer ---------------- */
+function srcBlock(ps){return ps.map(function(p,i){return '[S'+(i+1)+'] ('+p.src.name.slice(0,60)+(p.h?' › '+p.h:'')+') '+p.text;}).join('\n\n');}
+function writeChapter(O,c,ps,sj,lvl,plan){var wc=O.words,src=srcBlock(ps);
+  var pr='Project topic: "'+O.topic+'" ('+sj+', '+lvl+').\nChapter title: "'+c.t+'". Brief: '+c.b+'.\nWrite about '+wc+' words in simple, correct English with short sentences, suitable for '+lvl+' students.\nUse ONLY facts supported by the SOURCES below (you may add basic textbook-level definitions you are fully certain about). Never invent statistics, dates, names, formulas or quotations. If a number is uncertain, leave it out. Do not copy sentences word-for-word; rewrite in your own simple words.\nCreative touch: make the chapter engaging — start with a clear definition or a relatable example, then explain.\nOUTPUT FORMAT — every line starts with one of these tags (no markdown, no other text):\nP: a paragraph of 2-4 sentences (write 2-4 paragraphs)\nH: short sub-heading (optional, max 2)\nB: one bullet point (write a bullet list of 4-6 items wherever the content is a list of features, types, steps, advantages or examples)\nTABLE: caption   then lines   R: col1 | col2 | col3   (first R line is the header; 3-6 data rows; ONLY if the chapter naturally has a comparison, classification or data — otherwise skip the table)\nQF: one short quick fact (give 3 lines)\nDYK: one interesting "did you know" fact supported by the sources (1 line)\n\nSOURCES:\n'+src;
+  return AI(pr,2200);}
+function writeExperiment(O,e,ps,sj,lvl){var src=srcBlock(ps),pr='Write a complete practical / activity write-up for a '+sj+' project file ('+lvl+' students).\nTopic: "'+O.topic+'". Activity title: "'+e.t+'". Aim idea: '+(e.a||'')+'.\nIt must be safe, simple, doable at school/home with cheap materials, and scientifically correct. Use the SOURCES for facts and principles; do not invent measured values.\nOUTPUT FORMAT — each line starts with a tag (no markdown):\nAIM: one sentence\nREQ: one apparatus/material per line (5-9 lines)\nTHEORY: 2-4 sentences explaining the scientific principle (you may use several P: lines)\nN: one procedure step per line (6-9 imperative steps)\nTABLE: Observation table caption  then R: lines — header row plus 5 rows; leave measurement cells EMPTY (write a single space between the | bars) '+(O.sample?'EXCEPT you may fill clearly typical illustrative values and mention "sample values" in the caption':'because students must fill their own readings')+'\nRES: result sentence template or expected result (what the observation shows in principle)\nPREC: one precaution per line (4-5 lines)\nERR: one possible source of error per line (2-3 lines)\nCONC: conclusion in 1-2 sentences\nFIG: 3-5 word search phrase for an apparatus/diagram photo\n\nSOURCES:\n'+src;return AI(pr,2000);}
+function structExp(tg,ctx,e){var get=function(k){return tg.filter(function(b){return b.t===k;});},out=[{t:'h2',html:'Aim'}],aim=get('aim')[0];out.push({t:'p',html:X(aim?aim.x:(e.a||e.t))});
+  function sec(h,arr,kind){if(!arr.length)return;out.push({t:'h2',html:h});out=out.concat(toBlocks(arr,ctx));}
+  sec('Apparatus / Materials Required',get('req'));sec('Theory',get('th').concat(get('p')));sec('Procedure',get('n'));
+  var tb=get('tbl');if(tb.length){out.push({t:'h2',html:'Observation'});out=out.concat(toBlocks(tb,ctx));}sec('Result',get('res'));sec('Precautions',get('prec'));sec('Possible Sources of Error',get('err'));sec('Conclusion',get('conc'));return out;}
+/* ---------------- fallback chapter (no AI) ---------------- */
+function plainChapter(ps,assets,c,O){var tg=[],seen={};ps.slice(0,4).forEach(function(p){var s=p.text.split(/(?<=[.!?])\s+/).slice(0,4).join(' ');if(!seen[s.slice(0,40)]){seen[s.slice(0,40)]=1;tg.push({t:'p',x:s});}});
+  var ls=assets.lists.filter(function(l){return relOverlap(l.h+' '+l.items.join(' '),c.t+' '+c.b)>0;})[0];if(ls)ls.items.slice(0,6).forEach(function(x){tg.push({t:'b',x:x});});return tg;}
+function relOverlap(a,b){var qa={};toks(a).forEach(function(w){qa[w]=1;});var n=0;toks(b).forEach(function(w){if(qa[w])n++;});return n;}
+/* ---------------- main build ---------------- */
+function build(O,L){var level=PJ.cov.level==='college'?'college/university':'school',lvl=O.cls?level+' ('+O.cls+')':level,sj=PD.subj(PJ.cov.subj).en,S={passages:[],srcs:[],assets:{figs:[],tbls:[],lists:[]}},plan=null,hasAI=false,review=[],usedSrc={},ctx={tn:0,blank:true},t0=Date.now();
+  var st=Promise.resolve();
+  st=st.then(function(){return ping();}).then(function(){L(WK.ok?'🔌 রিসার্চ-ওয়ার্কার যুক্ত'+(WK.ai?' · AI ✓':' · AI ✗')+(WK.google?' · Google ছবি ✓':' · ছবি: Bing/Commons'):'⚠ রিসার্চ-ওয়ার্কার পাওয়া যায়নি — শুধু উইকিপিডিয়া + বিনামূল্যের AI চলবে (NCERT/অন্য সাইট পড়া যাবে না)। নিচে “ওয়ার্কার” অংশ দেখুন।');});
+  st=st.then(function(){if(!O.ai){hasAI=false;return;}L('🧠 বিষয় বুঝে প্ল্যান বানানো হচ্ছে…');return aiOnce(SYS,'Reply with the single word OK.',20).then(function(t){hasAI=!!String(t||'').trim();if(!hasAI)throw new Error('x');},function(){hasAI=false;L('⚠ AI সাড়া দিচ্ছে না — সরাসরি উৎসের লেখা দিয়ে বানানো হবে');});});
+  st=st.then(function(){return hasAI?planAI(O,sj,lvl,L).catch(function(){L('ℹ প্ল্যান টেমপ্লেট থেকে নেওয়া হলো');return planFallback(O,sj);}):planFallback(O,sj);});
+  st=st.then(function(p){plan=p;L('🗂 অধ্যায়: '+plan.ch.map(function(c){return X(c.t);}).join(' · '));return gather(O,plan,L,S);});
+  st=st.then(function(){if(!S.passages.length)throw new Error('কোনো উৎস থেকে তথ্য পাওয়া যায়নি — বিষয়/ইংরেজি বানান দেখুন, বা ওয়ার্কার/লিংক যোগ করুন');L('📚 '+S.passages.length+'টি তথ্যাংশ, '+S.srcs.length+'টি উৎস');});
+  var chap=[];
+  st=st.then(function(){var c=Promise.resolve();plan.ch.forEach(function(ch,i){c=c.then(function(){L('✍ অধ্যায় '+(i+1)+'/'+plan.ch.length+': '+X(ch.t));var ps=pick(S.passages,O.topic+' '+ch.t+' '+ch.b,6,3);ps.forEach(function(p){usedSrc[p.src.id]=1;});
+      var w=hasAI?writeChapter(O,ch,ps,sj,lvl,plan).then(parseTagged).catch(function(){return null;}):Promise.resolve(null);
+      return w.then(function(tg){if(!tg||!tg.some(function(b){return b.t==='p';}))tg=plainChapter(ps,S.assets,ch,O);chap.push({ch:ch,ps:ps,tg:tg,i:i});});});});return c;});
+  var exps=[];
+  st=st.then(function(){if(!plan.exp.length)return;var c=Promise.resolve();plan.exp.forEach(function(e){c=c.then(function(){L('🧪 পরীক্ষা/অ্যাক্টিভিটি: '+X(e.t));var ps=pick(S.passages,O.topic+' '+e.t+' '+e.a+' experiment activity procedure',5,3);ps.forEach(function(p){usedSrc[p.src.id]=1;});
+      if(!hasAI)return;return writeExperiment(O,e,ps,sj,lvl).then(parseTagged).then(function(tg){if(tg.length>=5)exps.push({e:e,ps:ps,tg:tg});},function(){L('⚠ পরীক্ষার লেখা তৈরি হয়নি');});});});return c;});
+  /* proofread (local + AI) and fact-check */
+  st=st.then(function(){var all=chap.concat(exps.map(function(x){return {ch:{t:'Experiment: '+x.e.t},ps:x.ps,tg:x.tg,exp:1};})),corpus=S.passages.map(function(p){return p.text;}).join(' ').replace(/,(?=\d)/g,'');
+    var c=Promise.resolve(),fixed=0,aiFix=0;
+    all.forEach(function(it){c=c.then(function(){it.tg.forEach(function(b){if(b.x){var r=proof(b.x);b.x=r.t;fixed+=r.n;}if(b.t==='tbl')b.rows=b.rows.map(function(r){return r.map(function(x){return proof(x).t;});});});
+      if(!O.proof||!hasAI||it.exp)return;L('🔍 প্রুফরিড: '+X(it.ch.t));var orig=it.tg;return AI('Proofread and fact-check the following project text for '+lvl+' students.\n1) Fix spelling, grammar, punctuation, capitalisation and wrong units.\n2) Compare every factual statement with the SOURCES. If a statement contradicts the sources, correct it. If a statement is not supported by the sources and you are not completely sure it is true, delete that sentence.\n3) Do not add new facts. Keep the same line tags (P:, H:, B:, TABLE:, R:, QF:, DYK:) and the same structure. Output only the corrected tagged text.\n\nTEXT:\n'+toTagged(orig)+'\n\nSOURCES:\n'+srcBlock(it.ps.slice(0,4)),2400).then(parseTagged).then(function(n2){var pc=function(a){return a.filter(function(b){return b.t==='p';}).length;};if(n2.length>=orig.length*.6&&pc(n2)>=Math.max(1,pc(orig)-1)){var ch=0;n2.forEach(function(b,j){var o=orig[j];if(o&&b.x&&o.x&&b.x!==o.x)ch++;});aiFix+=ch;it.tg=n2.map(function(b){if(b.x)b.x=proof(b.x).t;return b;});}},function(){});});
+      c=c.then(function(){var txt=it.tg.filter(function(b){return b.t!=='tbl';}).map(function(b){return b.x;}).join(' '),nums=(txt.match(/\b\d[\d,]*\.?\d*%?/g)||[]).map(function(n){return n.replace(/,/g,'');}).filter(function(n){return n.replace(/\D/g,'').length>=2;}),bad=[];nums.forEach(function(n){if(corpus.indexOf(n.replace(/%$/,''))<0&&bad.indexOf(n)<0)bad.push(n);});if(bad.length)review.push({ch:it.ch.t,bad:bad.slice(0,8)});});});
+    return c.then(function(){L('✔ প্রুফরিড: '+fixed+'টি ছোট সংশোধন'+(O.proof&&hasAI?' + AI-যাচাইয়ে '+aiFix+'টি বাক্য ঠিক হয়েছে':''));if(review.length)L('⚠ <b>যাচাই করুন</b> (উৎসে মেলেনি): '+review.map(function(r){return X(r.ch)+' → '+r.bad.map(X).join(', ');}).join(' ; '));});});
+  /* images */
+  st=st.then(function(){var used={},n=0,c=Promise.resolve(),jobs=[];chap.forEach(function(it){jobs.push({it:it,ph:it.ch.fig||it.ch.t,topic:O.topic});});exps.forEach(function(x){jobs.push({it:x,ph:'science experiment '+x.e.t,topic:O.topic,exp:1});});
+    jobs=jobs.slice(0,Math.max(0,O.imgs));if(!jobs.length)return;L('🖼 ছবি খোঁজা হচ্ছে (Google/Bing → Commons → Openverse)…');
+    jobs.forEach(function(j){c=c.then(function(){var fig=(j.it.tg.filter(function(b){return b.t==='fig';})[0]||{}).x||j.ph;
+      var wf=S.assets.figs.filter(function(f){return relOverlap(f.kw||'',j.it.ch?j.it.ch.t+' '+fig:fig)>1&&!used[f.src];})[0];
+      var p=O.imgSrc==='wiki'&&wf?fetchImg(wf.src,wf.proxy).then(function(d){used[wf.src]=1;return {data:d.data,via:wf.via,title:wf.cap};}).catch(function(){return null;}):findImage(fig,O.topic,O,used);
+      return p.then(function(r){var wf2=wf||(r?null:S.assets.figs.filter(function(f){return !used[f.src]&&relOverlap(f.kw||'',O.topic+' '+(j.it.ch?j.it.ch.t:fig))>=1;})[0]);if(!r&&wf2)return fetchImg(wf2.src,wf2.proxy).then(function(d){used[wf2.src]=1;return {data:d.data,via:wf2.via,title:wf2.cap};}).catch(function(){return null;});return r;}).then(function(r){if(r){n++;j.it.img={data:r.data,cap:'Fig. '+n+': '+X((r.title&&r.title.length>5&&r.title.length<120?r.title:fig).replace(/_/g,' '))+' <span style="opacity:.7">(Source: '+X(r.via)+')</span>'};}});});});
+    return c.then(function(){L('🖼 '+n+'টি ছবি বসানো হয়েছে');});});
+  st=st.then(function(){return compose(O,S,plan,chap,exps,hasAI,sj,lvl,usedSrc,ctx,L,review);});
+  return st.then(function(){PJ.review=review;L('⏱ '+Math.round((Date.now()-t0)/1000)+' সেকেন্ড');});}
+/* ---------------- compose into sections ---------------- */
+function compose(O,S,plan,chap,exps,hasAI,sj,lvl,usedSrc,ctx,L,review){var id=PJ.sid,cc=col(),bn=O.lang==='en-bn',zero=O.lang==='en0',leadPs=pick(S.passages,O.topic+' introduction definition meaning overview',5,3),leadTxt=leadPs.map(function(p){return p.text;}).join('\n\n');
+  if(!PJ.cov.topic||/Project Topic/.test(PJ.cov.topic)||O.replace)PJ.cov.topic=O.topic.replace(/\b\w/g,function(m){return m.toUpperCase();});
+  var calls=[];
+  function ask(key,pr,mt){calls.push((hasAI?AI(pr,mt).then(parseTagged).then(function(t){return {k:key,t:t};}).catch(function(){return {k:key,t:null};}):Promise.resolve({k:key,t:null})));}
+  var fmt='Output format: lines starting with P: (paragraph) or B: (bullet) only, no markdown. Use ONLY facts from the SOURCES; do not invent numbers or names.\nSOURCES:\n'+srcBlock(leadPs.slice(0,4));
+  ask('intro','Write an Introduction (about 170 words, 2 paragraphs) for a '+sj+' project on "'+O.topic+'" for '+lvl+' students in simple English. '+fmt,700);
+  ask('obj','Write 5 learning objectives for a '+sj+' project on "'+O.topic+'". Each line "B: To ..." (short, specific, different from each other). No markdown.',350);
+  ask('conc','Write a Conclusion (about 150 words, 2 short paragraphs) for a '+sj+' project on "'+O.topic+'" for '+lvl+' students. Summarise the main points of these chapters: '+plan.ch.map(function(c){return c.t;}).join('; ')+'. '+fmt,700);
+  ask('gl','Make a glossary of these key terms for a '+sj+' project on "'+O.topic+'": '+(plan.gl.length?plan.gl.join(', '):'6 important terms')+'. Output: TABLE: Glossary  then lines  R: Term | Simple meaning  (first line header R: Term | Meaning). Meanings ≤ 18 words, factually correct.',500);
+  if(bn)ask('bn','Write a simple Bengali summary (about 90 words) of the topic "'+O.topic+'" for school/college students. Output one line starting with P: only. Facts only from: '+leadTxt.slice(0,900),500);
+  return Promise.all(calls).then(function(r){var R={};r.forEach(function(x){R[x.k]=x.t;});
+    var introTg=(R.intro&&R.intro.some(function(b){return b.t==='p';}))?R.intro:leadPs.slice(0,2).map(function(p){return {t:'p',x:p.text.split(/(?<=[.!?])\s+/).slice(0,4).join(' ')};});
+    if(!introTg.length)introTg=[{t:'p',x:O.topic+' is an important topic of '+sj+'. This project presents its main ideas, features and importance in a simple and organised way.'}];
+    introTg=introTg.map(function(b){if(b.x)b.x=proof(b.x).t;return b;});
+    var obj=(R.obj||[]).filter(function(b){return b.x&&b.x.length>8;}).map(function(b){return b.x;}).slice(0,6);if(obj.length<3)obj=['To understand the basic concept of '+O.topic,'To study its main features and importance','To collect reliable information from books and trusted websites','To present the findings in an organised manner','To develop research and presentation skills'];
+    var concTg=(R.conc&&R.conc.some(function(b){return b.t==='p';}))?R.conc:[{t:'p',x:'From the above study it is clear that '+O.topic+' plays an important role in '+sj+' and in our daily life. Understanding its basic ideas helps us appreciate its value and apply it wisely.'},{t:'p',x:'This project has helped me to learn how to collect information, organise it and present it clearly. I hope the work will be useful for readers and I shall continue to learn more about this topic.'}];
+    var gl=R.gl&&R.gl.filter(function(b){return b.t==='tbl';})[0];
+    var sIntro={id:id(),kind:'chapter',title:'Introduction',newPage:1,blocks:[{t:'h1',html:'Introduction'+(!zero&&bn?' <small style="font-size:60%;font-weight:400">(ভূমিকা)</small>':'')}].concat(introTg.filter(function(b){return b.t==='p';}).map(function(b){return {t:'p',html:X(b.x)};}))};
+    var bnTg=R.bn&&R.bn[0];if(bnTg&&bnTg.x)sIntro.blocks.push({t:'p',html:'<span style="display:block;border-left:4px solid '+cc.c2+';padding:6px 12px;background:'+cc.c2+'1a"><b>সারসংক্ষেপ:</b> '+X(bnTg.x)+'</span>'});
+    var sObj={id:id(),kind:'chapter',title:'Objectives of the Study',newPage:0,blocks:[{t:'h2',html:'Objectives of the Study'},{t:'ul',html:obj.map(function(x){return '<li>'+X(x)+'</li>';}).join('')}]};
+    var chapSecs=[];
+    chap.forEach(function(it,i){ctx.qfAt=1;var title=(i+1)+'. '+it.ch.t,blocks=[{t:'h1',html:X(title)}];
+      var bl=toBlocks(it.tg,ctx);
+      /* leave a table from sources if the AI gave none and a relevant one exists */
+      if(O.tbl&&!it.tg.some(function(b){return b.t==='tbl';})){var tb=S.assets.tbls.filter(function(t){return !t.used&&relOverlap((t.kw||'')+' '+(t.cap||''),it.ch.t+' '+it.ch.b)>=2&&t.rows.length>=3;})[0];if(tb){tb.used=1;ctx.tn++;var rows=tb.rows.slice(0,10).map(function(r){return r.slice(0,5);});bl.push({t:'h3',html:'Table '+ctx.tn+(tb.cap?': '+X(String(tb.cap).slice(0,100)):'')});bl.push({t:'tbl',html:tblHtml(rows,false)});}}
+      if(!O.tbl)bl=bl.filter(function(b,j){return !(b.t==='tbl'||(b.t==='h3'&&bl[j+1]&&bl[j+1].t==='tbl'));});
+      if(it.img){var at=bl.findIndex(function(b){return b.t==='p';});bl.splice(at<0?0:at+1,0,{t:'fig',src:it.img.data,cap:it.img.cap});}
+      chapSecs.push({id:id(),kind:'chapter',title:title,newPage:1,blocks:blocks.concat(bl)});});
+    exps.forEach(function(x,k){var title='Activity / Experiment: '+x.e.t,bl=structExp(x.tg,ctx,x.e);if(x.img){var at=bl.findIndex(function(b){return b.t==='p';});bl.splice(at<0?0:at+1,0,{t:'fig',src:x.img.data,cap:x.img.cap});}
+      chapSecs.push({id:id(),kind:'chapter',title:title,newPage:1,blocks:[{t:'h1',html:X(title)}].concat(bl)});});
+    if(gl){chapSecs.push({id:id(),kind:'chapter',title:'Glossary',newPage:0,blocks:[{t:'h2',html:'Glossary of Key Terms'},{t:'tbl',html:tblHtml(gl.rows,false)}]});}
+    var sConc={id:id(),kind:'chapter',title:'Conclusion',newPage:1,blocks:[{t:'h1',html:'Conclusion'+(zero?'':' <small style="font-size:60%;font-weight:400">(উপসংহার)</small>')}].concat(concTg.filter(function(b){return b.t==='p'||b.t==='b';}).map(function(b){return {t:'p',html:X(b.x)};}))};
+    var today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),bib=[];
+    S.srcs.filter(function(s){return usedSrc[s.id]||s.kind==='wiki';}).sort(function(a,b){return (b.gov?1:0)-(a.gov?1:0);}).forEach(function(s){bib.push('<li>'+X(s.name)+'.'+(s.url?' '+X(s.url):'')+' (accessed '+today+').</li>');});
+    bib.push('<li>Images: as credited under each figure (Google/Bing image search results, Wikimedia Commons, Openverse). Text adapted and rewritten from the sources above for educational use.</li>');
+    var sBib={id:id(),kind:'biblio',title:'Bibliography',newPage:1,blocks:[{t:'h1',html:'Bibliography / Webliography'},{t:'ul',html:bib.join('')}]};
+    var cert=PJ.secs.filter(function(s){return s.kind==='cert';})[0]||{id:id(),kind:'cert',title:'Certificate',newPage:1,blocks:[]},ack=PJ.secs.filter(function(s){return s.kind==='ack';})[0]||{id:id(),kind:'ack',title:'Acknowledgement',newPage:1,blocks:[]},idx=PJ.secs.filter(function(s){return s.kind==='index';})[0]||{id:id(),kind:'index',title:'Index / Contents',newPage:1,blocks:[]};
+    cert.blocks=[];ack.blocks=[];cert.auto=ack.auto=true;var cover=PJ.secs.filter(function(s){return s.kind==='cover';})[0]||{id:id(),kind:'cover',title:'Cover Page'};
+    var mid=[];if(PJ.cov.level==='college'){mid.push({id:id(),kind:'chapter',title:'Methodology',newPage:0,blocks:[{t:'h2',html:'Methodology'},{t:'p',html:'This study is based on secondary data collected from NCERT/university study material, encyclopaedic sources and reliable websites. The information was read, compared, rewritten in simple language and arranged under suitable headings; relevant pictures and tables were added for clarity, and the text was proofread.'}]});}
+    PJ.secs=[cover,cert,ack,idx,sIntro,sObj].concat(mid,chapSecs,[sConc,sBib],PJ.secs.filter(function(s){return s.kind==='scan';}));
+    L('📐 পেজ সাজানো হচ্ছে…');PJ.build();var n=PJ.pages.length;if(n>O.pages+1){var f=PJ.fitToPages();L('📉 কাগজ বাঁচানো: '+f.before+' → '+f.after+' পেজ');}L('📘 মোট '+PJ.pages.length+' পেজ।');});}
+/* ---------------- panel ---------------- */
+PJ.enginePanel=function(p){var c=PJ.cov,lv=c.level==='college';
+  var sites=SITES.map(function(s){var on=lv?/egyankosh|swayam|ndl|epgp|onos|studocu|ncert/.test(s[0]):!/studocu|bharat|onos|epgp|india\.gov/.test(s[0]);return '<label style="display:inline-flex;gap:4px;align-items:center;margin:2px 10px 2px 0;font-size:12px"><input type="checkbox" class="en-st" value="'+s[0]+'"'+(on?' checked':'')+'> '+X(s[1])+'</label>';}).join('');
+  p.innerHTML='<p class="note">বিষয় লিখে একটি ক্লিক — ইঞ্জিন <b>প্ল্যান করে → NCERT/সরকারি/স্টাডি সাইট ও উইকিপিডিয়ায় গবেষণা করে → উৎস দেখে লেখে → টেবিল, বুলেট, পরীক্ষা (Aim–Procedure–Observation), ছবি বসায় → প্রুফরিড ও তথ্য-যাচাই করে</b> পুরো প্রজেক্ট সাজায়। ভাষা ইংরেজি (সামান্য বাংলা)। পরে সবকিছু প্রিভিউতে এডিট করা যায়।</p>'
+  +'<div class="pj-g"><label>প্রজেক্টের বিষয় (ইংরেজিতে)<input id="en-tp" value="'+(c.topic&&!/Project Topic/.test(c.topic)?X(c.topic):'')+'" placeholder="e.g. Solar Energy / Water Pollution / Mughal Empire"></label>'
+  +'<label>ক্লাস / কোর্স<input id="en-cl" value="'+X(PJ.field(/class|course|stream/i))+'" placeholder="Class 9 / B.A. 3rd Sem"></label>'
+  +'<label>NCERT অধ্যায় (ঐচ্ছিক)<input id="en-ch" placeholder="e.g. Science Ch.5 Light"></label>'
+  +'<label>প্রজেক্টের ধরন<br><select id="en-ty">'+Object.keys(TYPES).map(function(k){return '<option value="'+k+'">'+X(TYPES[k].n)+'</option>';}).join('')+'</select></label>'
+  +'<label>পেজ (কভার সহ আনুমানিক)<input id="en-pg" type="number" min="8" max="40" value="16"></label>'
+  +'<label>লেখার দৈর্ঘ্য<br><select id="en-wd"><option value="170">সংক্ষিপ্ত</option><option value="270" selected>মাঝারি</option><option value="380">বিস্তারিত</option></select></label>'
+  +'<label>ছবি (সর্বোচ্চ)<input id="en-im" type="number" min="0" max="16" value="8"></label>'
+  +'<label>ছবির উৎস<br><select id="en-is"><option value="auto">অটো (Google/Bing → Commons → Openverse)</option><option value="open">শুধু মুক্ত-লাইসেন্স (Commons/Openverse)</option><option value="wiki">উৎস-পাতার নিজস্ব ছবি আগে</option></select></label>'
+  +'<label>ভাষা<br><select id="en-lg"><option value="en">ইংরেজি (শিরোনামে সামান্য বাংলা)</option><option value="en-bn">ইংরেজি + বাংলা সারসংক্ষেপ</option><option value="en0">শুধু ইংরেজি</option></select></label>'
+  +'<label>টেবিল<br><select id="en-tb"><option value="1">যেখানে দরকার রাখুন</option><option value="0">না</option></select></label>'
+  +'<label>পরীক্ষা/অ্যাক্টিভিটি অংশ<br><select id="en-ex"><option value="1">বিজ্ঞানে দরকার হলে যোগ করুন</option><option value="0">না</option></select></label>'
+  +'<label>পরীক্ষার অবজার্ভেশন টেবিল<br><select id="en-sm"><option value="0">ফাঁকা (ছাত্র নিজে পূরণ করবে)</option><option value="1">নমুনা মান সহ (“sample” লেখা থাকবে)</option></select></label>'
+  +'<label>AI লেখা ও প্রুফরিড<br><select id="en-ai"><option value="1">হ্যাঁ (সুপারিশ)</option><option value="0">না — সরাসরি উৎসের লেখা</option></select></label>'
+  +'<label>বাড়তি ফোকাস/শব্দ (ঐচ্ছিক)<input id="en-kw" placeholder="e.g. India, rooftop, Tripura"></label></div>'
+  +'<p class="note" style="margin:8px 0 2px"><b>উৎস-সাইট</b> (NCERT আগে খোঁজা হয়):</p><div>'+sites+'</div>'
+  +'<div class="pj-g" style="margin-top:6px"><label>নিজের রেফারেন্স লিংক (প্রতি লাইনে একটি; NCERT PDF/পাতা)<textarea id="en-lk" rows="3" style="width:100%" placeholder="https://ncert.nic.in/textbook/pdf/….pdf"></textarea></label><label>নিজের PDF/বই (ঐচ্ছিক — পাঠ্যাংশ বিশ্লেষণ হবে)<input type="file" id="en-fl" accept=".pdf" multiple></label></div>'
+  +'<p style="margin-top:10px"><button class="btn" id="en-go">🚀 প্রজেক্ট বানান</button> <label class="btn alt sm" style="display:inline-block">বিদ্যমান সেকশন মুছে নতুন করে <input type="checkbox" id="en-rp" checked style="vertical-align:middle"></label></p><div id="en-log" class="note" style="line-height:1.7;max-height:260px;overflow:auto"></div>'
+  +'<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">🔌 ওয়ার্কার (NCERT/গুগল ছবি/AI-এর জন্য)</summary><div class="pj-g" style="margin-top:6px"><label>রিসার্চ-ওয়ার্কারের URL<input id="en-wu" value="'+X(wurl())+'"></label><label>&nbsp;<br><button class="btn alt sm" id="en-wt">🔎 সংযোগ পরীক্ষা</button></label></div><div id="en-ws" class="note"></div><p class="note">ওয়ার্কার না থাকলেও কাজ চলে (উইকিপিডিয়া + Commons/Openverse + বিনামূল্যের AI), তবে NCERT ও অন্য সাইট পড়া, গুগল/বিং ছবি এবং ভালো মানের AI পেতে <code>12-cloudflare-research-worker.js</code> ডিপ্লয় করুন (গাইড START-HERE-v19.md-তে)।</p></details>'
+  +'<p class="note">⚠ ইঞ্জিন উৎস দেখে লেখে ও উৎসে-না-মেলা সংখ্যা “যাচাই করুন” তালিকায় দেখায় — তবু জমা দেওয়ার আগে তথ্য নিজে মিলিয়ে নিন। ওয়েব-ছবি শুধু শিক্ষামূলক প্রজেক্টে ব্যবহারযোগ্য; ছবির নিচে উৎসের নাম থাকে।</p>';
+  Q('#en-ty',p).onchange=function(){if(this.value==='exp')Q('#en-ex',p).value='1';};
+  Q('#en-wt',p).onclick=function(){try{localStorage.setItem('tps_pj_worker',Q('#en-wu',p).value.trim());}catch(e){}var o=Q('#en-ws',p);o.textContent='দেখা হচ্ছে…';ping().then(function(w){o.innerHTML=w.ok?'✅ যুক্ত · AI: '+(w.ai?'আছে':'নেই')+' · Google ছবি: '+(w.google?'আছে':'নেই (Bing চলবে)'):'❌ সংযোগ হয়নি — URL ও ডিপ্লয় দেখুন';});};
+  Q('#en-go',p).onclick=function(){run(p);};};
+function run(p){var topic=Q('#en-tp',p).value.trim();if(!topic){toast('বিষয় লিখুন');return;}
+  var log=Q('#en-log',p),btn=Q('#en-go',p),L=function(t){log.innerHTML+=t+'<br>';log.scrollTop=log.scrollHeight;};log.innerHTML='';btn.disabled=true;
+  var pages=+Q('#en-pg',p).value||16,wd=+Q('#en-wd',p).value,ppc=wd<200?1:wd<300?1.4:1.8,type=Q('#en-ty',p).value;
+  var O={topic:topic,cls:Q('#en-cl',p).value.trim(),chap:Q('#en-ch',p).value.trim(),type:type,pages:pages,words:wd,nCh:Math.max(3,Math.min(10,Math.round((pages-7)/ppc))),lang:Q('#en-lg',p).value,imgs:+Q('#en-im',p).value||0,imgSrc:Q('#en-is',p).value,tbl:Q('#en-tb',p).value==='1',exp:Q('#en-ex',p).value==='1',sample:Q('#en-sm',p).value==='1',ai:Q('#en-ai',p).value==='1',proof:true,kw:Q('#en-kw',p).value.trim(),replace:Q('#en-rp',p).checked,
+    sites:[].map.call(p.querySelectorAll('.en-st:checked'),function(e){return e.value;}),links:Q('#en-lk',p).value.split(/\s+/).filter(function(u){return /^https?:\/\//.test(u);}).slice(0,6),files:[].slice.call(Q('#en-fl',p).files||[]).slice(0,3),maxSrc:6};
+  try{localStorage.setItem('tps_pj_worker',Q('#en-wu',p).value.trim());}catch(e){}
+  build(O,L).then(function(){btn.disabled=false;L('✅ <b>তৈরি!</b> নিচে প্রিভিউতে দেখুন — যেকোনো লেখায় ক্লিক করে এডিট করুন; শেষে “কাগজ বাঁচান” ও আউটপুট।');PJ.UI.refresh(true);}).catch(function(e){btn.disabled=false;L('⚠ '+X(e.message||e));});}
+PJ.engine={parseTagged:parseTagged,proof:proof,pick:pick,chunk:chunk,toBlocks:toBlocks,ping:ping};
+})();
 /* ===== p59 (v18): photo-lab mode switch — 📸 Photo print | 📘 Project studio (same access rule) ===== */
 (function(){
 var PLM='photo',_pv=VIEWS.photolab;
@@ -6371,7 +6678,6 @@ VIEWS.photolab=function(){
   else{_pv();var m=document.getElementById('main');m.insertAdjacentHTML('afterbegin',bar);hook(m);}
 };
 })();
-
 </script>
 </body>
 </html>
